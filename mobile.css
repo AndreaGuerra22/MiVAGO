@@ -3,23 +3,21 @@
    Approccio mobile-first: gli stili base valgono per lo smartphone,
    i media query in em aggiungono tablet e desktop.
 
-   COME È ORGANIZZATO
-   1. Palette         -> i soli colori "grezzi" del sito (modificabili qui).
+   ORGANIZZAZIONE
+   1. Palette
    2. Token componente -> ogni parte della pagina ha i SUOI colori
-                          (header, menu, breadcrumb, hero, card, footer...).
+                          (header, menu, breadcrumb, hero, card, footer).
                           Per cambiare un solo componente si tocca solo il
                           suo blocco: nessun'altra parte viene influenzata.
-   3. Regole           -> usano SOLO i token del punto 2, mai colori fissi.
+   3. Regole           -> usare SOLO i token del punto 2, mai colori fissi.
 
-   CONTRASTO (WCAG 2.2 AA): testo normale >= 4,5:1, testo grande e componenti
-   grafici (bordi, focus) >= 3:1. Ogni coppia testo/sfondo qui sotto riporta
-   il rapporto calcolato. Se cambi un colore, ricontrolla la coppia.
+   CONTRASTO (WCAG 2.2 AA): da controllare
    ========================================================================== */
 
 /* Font Lexend (licenza SIL OFL, vedi materiale/fonts/OFL.txt): hosting locale,
    solo caratteri latini, un unico file con peso variabile 100-900. */
 @font-face {
-	font-family: "Lexend";
+	font-family: "Candara";
 	src: url("materiale/fonts/Lexend-VF.woff2") format("woff2");
 	font-weight: 100 900;
 	font-style: normal;
@@ -36,19 +34,27 @@
    1. PALETTE
    ========================================================================== */
 :root {
-	--palette-ink: #101014;          /* nero quasi puro */
-	--palette-slate: #3D3D47;        /* grigio ardesia */
-	--palette-mist: #D0D1DB;         /* grigio-azzurro chiaro */
-	--palette-warm: #E6E6E6;         /* grigio caldo chiaro */
-	--palette-night: #1F1F26;        /* ink leggermente più chiaro, per pannelli scuri */
-	--palette-orange: #EA481F;       /* accento: SOLO su sfondi scuri (4,9:1 su ink) o come riempimento con testo ink */
-	--palette-orange-deep: #A32B0C;  /* accento per TESTO su sfondi chiari (5,8:1 su warm, 4,8:1 su mist) */
-	--palette-visited-dark: #B9BAC9; /* link già visitati su sfondo scuro (9,9:1 su ink) */
+	--palette-ink: #101014;
+	/* nero quasi puro */
+	--palette-slate: #3D3D47;
+	/* grigio ardesia */
+	--palette-mist: #D0D1DB;
+	/* grigio-azzurro chiaro */
+	--palette-warm: #e6e6e6c4;
+	/* grigio caldo chiaro */
+	--palette-night: #1F1F26;
+	/* per pannelli scuri */
+	--palette-orange: #EA481F;
+	/* arancione-rosso */
+	--palette-orange-deep: #A32B0C;
+	/* rosso ruggine */
+	--palette-visited-dark: #B9BAC9;
+	/* grigio per link già visitati su sfondo scuro */
 
 	--palette-green-bg: #DCFCE7;
-	--palette-green-text: #136C34;   /* 5,9:1 */
+	--palette-green-text: #136C34;
 	--palette-amber-bg: #FEF3C7;
-	--palette-amber-text: #92400E;   /* 6,4:1 */
+	--palette-amber-text: #92400E;
 
 	--radius-sm: 6px;
 	--radius-md: 12px;
@@ -63,16 +69,18 @@
 :root {
 	/* --- Pagina (sfondo scuro dietro a tutto il contenuto) --- */
 	--page-bg: var(--palette-ink);
-	--page-text: var(--palette-mist);                 /* 12,5:1 */
-	--page-heading: var(--palette-orange);            /* 4,9:1 - titoli liberi nel <main> */
-	--page-link: var(--palette-warm);                 /* link nei testi correnti */
+	--page-text: var(--palette-mist);
+	--page-heading: var(--palette-orange);
+	/* titoli liberi nel <main> */
+	--page-link: var(--palette-warm);
+	/* link nei testi correnti */
 	--page-link-visited: var(--palette-visited-dark);
 	--page-link-hover: var(--palette-orange);
 	--page-focus: var(--palette-warm);
 
 	/* --- Link "Salta al contenuto" --- */
 	--skip-bg: var(--palette-orange);
-	--skip-text: var(--palette-ink);                  /* 4,9:1 */
+	--skip-text: var(--palette-ink);
 	--skip-border: var(--palette-orange);
 	--skip-focus: var(--palette-warm);
 
@@ -80,12 +88,12 @@
 	--header-bg: var(--palette-ink);
 	--header-border: var(--palette-orange);
 	--header-focus: var(--palette-warm);
-	--logo-title: var(--palette-mist);                /* 12,5:1 */
-	--logo-slogan: var(--palette-orange);             /* 4,9:1 */
+	--logo-title: var(--palette-mist);
+	--logo-slogan: var(--palette-orange);
 
 	/* --- Pulsante "Menu" (solo mobile) --- */
 	--menu-button-bg: var(--palette-slate);
-	--menu-button-text: var(--palette-warm);          /* 8,6:1 */
+	--menu-button-text: var(--palette-warm);
 	--menu-button-border: var(--palette-mist);
 
 	/* --- Menu: contenitore dell'elenco (solo mobile) --- */
@@ -95,83 +103,88 @@
 
 	/* --- Menu: voci di navigazione --- */
 	--menu-link-bg: var(--palette-night);
-	--menu-link-text: var(--palette-mist);            /* 11,3:1 */
-	--menu-link-border: var(--palette-slate);         /* solo desktop */
+	--menu-link-text: var(--palette-mist);
+	--menu-link-border: var(--palette-slate);
+	/* solo desktop */
 	--menu-link-hover-bg: var(--palette-slate);
-	--menu-link-hover-text: var(--palette-warm);      /* 8,6:1 */
+	--menu-link-hover-text: var(--palette-warm);
 	--menu-link-hover-border: var(--palette-mist);
 
 	/* --- Menu: pagina corrente --- */
 	--menu-current-bg: var(--palette-mist);
-	--menu-current-text: var(--palette-ink);          /* 12,5:1 */
+	--menu-current-text: var(--palette-ink);
 	--menu-current-border: var(--palette-mist);
-	--menu-current-bar: var(--palette-orange);        /* barra di evidenza sotto la voce */
+	--menu-current-bar: var(--palette-orange);
+	/* barra di evidenza sotto la voce */
 
 	/* --- Menu: pulsante Login --- */
 	--menu-login-bg: var(--palette-orange);
-	--menu-login-text: var(--palette-ink);            /* 4,9:1 */
+	--menu-login-text: var(--palette-ink);
 	--menu-login-border: var(--palette-orange);
 	--menu-login-hover-bg: var(--palette-warm);
-	--menu-login-hover-text: var(--palette-ink);      /* 15,6:1 */
+	--menu-login-hover-text: var(--palette-ink);
 	--menu-login-hover-border: var(--palette-warm);
 
 	/* --- Barra breadcrumb + slogan tradotto --- */
 	--crumb-bg: var(--palette-mist);
-	--crumb-text: var(--palette-ink);                 /* 12,5:1 */
+	--crumb-text: var(--palette-ink);
 	--crumb-border-top: var(--palette-slate);
 	--crumb-link: var(--palette-ink);
-	--crumb-link-hover: var(--palette-orange-deep);   /* 4,8:1 su mist */
-	--crumb-focus: var(--palette-ink);                /* l'arancione qui sarebbe 2,5:1 */
+	--crumb-link-hover: var(--palette-orange-deep);
+	--crumb-focus: var(--palette-ink);
 	--slogan-text: var(--palette-ink);
 
 	/* --- Hero (riquadro introduttivo chiaro) --- */
 	--hero-bg: var(--palette-warm);
 	--hero-border: var(--palette-slate);
 	--hero-accent-border: var(--palette-orange);
-	--hero-heading: var(--palette-orange-deep);       /* 5,8:1 */
-	--hero-text: var(--palette-ink);                  /* 15,6:1 */
+	--hero-heading: var(--palette-orange-deep);
+	--hero-text: var(--palette-ink);
 	--hero-focus: var(--palette-ink);
 
 	/* --- Pulsante primario --- */
 	--btn-primary-bg: var(--palette-orange);
-	--btn-primary-text: var(--palette-ink);           /* 4,9:1 */
+	--btn-primary-text: var(--palette-ink);
 	--btn-primary-border: var(--palette-orange);
 	--btn-primary-hover-bg: var(--palette-ink);
-	--btn-primary-hover-text: var(--palette-warm);    /* 15,6:1 */
+	--btn-primary-hover-text: var(--palette-warm);
 	--btn-primary-hover-border: var(--palette-ink);
 
 	/* --- Pulsante secondario --- */
 	--btn-secondary-bg: var(--palette-warm);
-	--btn-secondary-text: var(--palette-ink);         /* 15,6:1 */
+	--btn-secondary-text: var(--palette-ink);
 	--btn-secondary-border: var(--palette-slate);
 	--btn-secondary-hover-bg: var(--palette-mist);
-	--btn-secondary-hover-text: var(--palette-ink);   /* 12,5:1 */
+	--btn-secondary-hover-text: var(--palette-ink);
 	--btn-secondary-hover-border: var(--palette-ink);
 
 	/* --- Indice rapido categorie (dentro l'hero) --- */
 	--jump-border-top: var(--palette-slate);
 	--jump-label: var(--palette-ink);
 	--chip-bg: var(--palette-mist);
-	--chip-text: var(--palette-ink);                  /* 12,5:1 */
+	--chip-text: var(--palette-ink);
 	--chip-border: var(--palette-slate);
 	--chip-hover-bg: var(--palette-orange);
-	--chip-hover-text: var(--palette-ink);            /* 4,9:1 */
+	--chip-hover-text: var(--palette-ink);
 	--chip-hover-border: var(--palette-ink);
 
 	/* --- Sfondo parallasse (4 livelli: cielo, montagne, skyline, bosco) ---
 	   I valori sono di quanto ogni livello "sale" mentre si scorre la pagina:
 	   più è vicino, più si muove. Mettere 0% su un livello lo rende fisso. */
-	--scene-sky-shift: 16vh;           /* il cielo scorre verso l'alto di questo valore */
-	--scene-mountains-rise: 12%;      /* % della propria altezza */
-	--scene-skyline-rise: 25%;
-	--scene-forest-rise: 40%;
+	--scene-sky-shift: 24vh;
+	/* il cielo scorre verso l'alto di questo valore */
+	--scene-mountains-rise: 15%;
+	/* % della propria altezza */
+	--scene-skyline-rise: 5%;
+	--scene-forest-rise: 42%;
 	/* Altezza del footer: la scena viene alzata di questo valore, così il
 	   sentiero e il prato restano visibili sopra il footer a fine pagina.
 	   Se cambi il contenuto o la dimensione del footer, aggiusta questo valore. */
-	--scene-footer-clearance: 13rem;  /* smartphone: footer su più righe */
+	--scene-footer-clearance: 13rem;
+	/* smartphone: footer su più righe */
 
 	/* Cielo: gradiente dall'alto verso l'orizzonte */
-	--scene-sky-top: #101014;
+	--scene-sky-top: #06061fa0;
 	--scene-sky-mid: #1B1B22;
 	--scene-sky-low: #34303A;
 	--scene-sky-horizon: #5B3A38;
@@ -180,30 +193,32 @@
 	   qualunque sia la forma della finestra. 0.78 = quanto è "dentro" le montagne
 	   (più basso = più alto nel cielo). */
 	--scene-sun-color: #EA481F;
-	--scene-sun-glow: rgba(234, 72, 31, 0.42);
+	--scene-sun-glow: rgba(234, 72, 31, 0.32);
 	--scene-sun-glow-fade: rgba(234, 72, 31, 0);
 	--scene-sun-radius: clamp(2.5rem, 7vmin, 5rem);
-	--scene-sun-x: 70%;
+	--scene-sun-x: 90%;
+	/*modifica in base all'orario (10% mattina - 90% notte)*/
 
 	/* Altezza dei livelli (la scena si adatta a larghezza e altezza della finestra) */
 	--scene-mountains-h: clamp(30vh, 32.5vw, 58vh);
 	--scene-skyline-h: clamp(18vh, 18.75vw, 34vh);
 	--scene-forest-h: clamp(14vh, 16.25vw, 28vh);
-	--scene-sun-y: calc(100vh - var(--scene-footer-clearance) - var(--scene-mountains-h) * 0.48);
+	--scene-sun-y: calc(100vh - var(--scene-footer-clearance) - var(--scene-mountains-h) * 0.43);
 
 	/* --- Intestazioni di sezione (su sfondo pagina scuro) --- */
-	--section-panel-bg: rgba(16, 16, 20, 0.96); /* pannello che isola il testo dall'illustrazione */
+	--section-panel-bg: #101014e4;
+	/* pannello che isola il testo dall'illustrazione */
 	--section-panel-border: var(--palette-orange);
-	--section-heading: var(--palette-orange);         /* 4,9:1 su ink */
-	--section-text: var(--palette-mist);              /* 12,5:1 su ink */
+	--section-heading: var(--palette-orange);
+	--section-text: var(--palette-mist);
 
 	/* --- Card itinerario --- */
 	--card-bg: var(--palette-warm);
 	--card-border: var(--palette-slate);
 	--card-top-border: var(--palette-orange);
-	--card-text: var(--palette-ink);                  /* 15,6:1 */
-	--card-muted: var(--palette-slate);               /* 8,6:1 */
-	--card-destination: var(--palette-orange-deep);   /* 5,8:1 */
+	--card-text: var(--palette-ink);
+	--card-muted: var(--palette-slate);
+	--card-destination: var(--palette-orange-deep);
 	--card-focus: var(--palette-ink);
 
 	/* --- Card: titolo (link) --- */
@@ -214,13 +229,13 @@
 	/* --- Card: pannello specifiche (Durata, Budget...) --- */
 	--specs-bg: var(--palette-ink);
 	--specs-border: var(--palette-slate);
-	--specs-label: var(--palette-mist);               /* 12,5:1 */
-	--specs-value: var(--palette-orange);             /* 4,9:1 su ink */
+	--specs-label: var(--palette-mist);
+	--specs-value: var(--palette-orange);
 
 	/* --- Card: percorso (elenco tappe) --- */
 	--route-bg: var(--palette-mist);
 	--route-border: var(--palette-slate);
-	--route-text: var(--palette-ink);                 /* 12,5:1 */
+	--route-text: var(--palette-ink);
 
 	/* --- Card: piede (autore, data, "Leggi tappe") --- */
 	--card-footer-border: var(--palette-slate);
@@ -239,7 +254,7 @@
 	/* --- Profili (Chi siamo) --- */
 	--profile-bg: var(--palette-warm);
 	--profile-border: var(--palette-slate);
-	--profile-heading: var(--palette-orange-deep);    /* 5,8:1 */
+	--profile-heading: var(--palette-orange-deep);
 	--profile-text: var(--palette-ink);
 
 	/* --- Citazioni --- */
@@ -247,20 +262,20 @@
 	--quote-border: var(--palette-slate);
 	--quote-accent-border: var(--palette-orange);
 	--quote-text: var(--palette-ink);
-	--quote-cite: var(--palette-orange-deep);         /* 5,8:1 */
+	--quote-cite: var(--palette-orange-deep);
 
 	/* --- Link "Torna su" (su sfondo pagina scuro) --- */
 	--top-bg: var(--palette-warm);
-	--top-text: var(--palette-ink);                   /* 15,6:1 */
+	--top-text: var(--palette-ink);
 	--top-border: var(--palette-orange);
 	--top-hover-bg: var(--palette-orange);
-	--top-hover-text: var(--palette-ink);             /* 4,9:1 */
+	--top-hover-text: var(--palette-ink);
 	--top-hover-border: var(--palette-warm);
 	--top-focus: var(--palette-warm);
 
 	/* --- Footer --- */
 	--footer-bg: var(--palette-ink);
-	--footer-text: var(--palette-mist);               /* 12,5:1 */
+	--footer-text: var(--palette-mist);
 	--footer-border: var(--palette-orange);
 	--footer-link: var(--palette-warm);
 	--footer-link-visited: var(--palette-visited-dark);
@@ -308,8 +323,8 @@
 html {
 	background-color: var(--page-bg);
 	color: var(--page-text);
-	font-family: "Lexend", Verdana, "Segoe UI", Arial, sans-serif;
-	font-size: 100%;
+	font-family: "Candara", Verdana, "Segoe UI", Arial, sans-serif;
+	font-size: 120%;
 	line-height: 1.5;
 	text-align: left;
 	--focus-color: var(--page-focus);
@@ -330,7 +345,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
-#menu-toggle:focus-visible + #bottoneMenu {
+#menu-toggle:focus-visible+#bottoneMenu {
 	outline: 3px solid var(--focus-color);
 	outline-offset: 2px;
 }
@@ -365,9 +380,9 @@ main p {
 	max-width: 65ch;
 }
 
-main p + p,
-main p + .elenco,
-main .elenco + p {
+main p+p,
+main p+.elenco,
+main .elenco+p {
 	margin-top: 1em;
 }
 
@@ -375,7 +390,7 @@ main .elenco + p {
 	padding-left: 1.5em;
 }
 
-.elenco li + li {
+.elenco li+li {
 	margin-top: 0.35em;
 }
 
@@ -404,8 +419,26 @@ main .elenco + p {
 	text-decoration: none;
 	color: var(--logo-title);
 	display: flex;
-	flex-direction: column;
+	flex-direction: row;
+	/* Cambiato da column a row per affiancare */
+	align-items: center;
+	/* Allinea verticalmente al centro l'immagine e il blocco testo */
+	gap: 0.75rem;
+	/* Spazio tra il logo e il testo */
 	min-height: 44px;
+}
+
+#brand #logo img {
+	height: 60px;
+	width: auto;
+	/* Mantiene le proporzioni senza deformare */
+	display: block;
+}
+
+#logo-text {
+	display: flex;
+	flex-direction: column;
+	/* Mantiene titolo sopra e slogan sotto */
 	justify-content: center;
 }
 
@@ -454,7 +487,7 @@ main .elenco + p {
 	overflow: hidden;
 }
 
-#menu-toggle:checked ~ #menu-lista {
+#menu-toggle:checked~#menu-lista {
 	display: flex;
 	flex-direction: column;
 }
@@ -547,7 +580,7 @@ main .elenco + p {
 	align-items: center;
 }
 
-#breadcrumb li + li::before {
+#breadcrumb li+li::before {
 	content: "";
 	display: inline-block;
 	width: 0.4em;
@@ -836,7 +869,7 @@ main .elenco + p {
 	padding-left: 1.4em;
 }
 
-.trip-stops li + li {
+.trip-stops li+li {
 	margin-top: 0.2em;
 }
 
@@ -1104,13 +1137,15 @@ body::after {
 	background-position: center bottom;
 }
 
-html::before {                       /* 1. cielo, sole, stelle, nuvole, aereo */
+html::before {
+	/* 1. cielo, sole, stelle, nuvole, aereo */
 	top: 0;
 	height: 106vh;
 	z-index: -4;
 	background-image:
 		radial-gradient(circle at var(--scene-sun-x) var(--scene-sun-y), var(--scene-sun-color) 0 var(--scene-sun-radius), transparent calc(var(--scene-sun-radius) + 1px)),
 		radial-gradient(circle at var(--scene-sun-x) var(--scene-sun-y), var(--scene-sun-glow), var(--scene-sun-glow-fade) calc(var(--scene-sun-radius) * 5)),
+		/*modifica il *5 in base all'orario (15% mattina - 5% notte)*/
 		url("materiale/images/parallax/cielo.svg"),
 		linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-mid) 35%, var(--scene-sky-low) 60%, var(--scene-sky-horizon) 88%);
 	background-size: auto, auto, cover, auto;
@@ -1120,7 +1155,8 @@ html::before {                       /* 1. cielo, sole, stelle, nuvole, aereo */
 /* Montagne, skyline e bosco si ripetono in orizzontale (le immagini sono
    disegnate con i bordi combacianti): mantengono sempre le proporzioni e
    non vengono mai tagliate in alto, su qualsiasi finestra. */
-html::after {                        /* 2. montagne */
+html::after {
+	/* 2. montagne */
 	bottom: var(--scene-footer-clearance);
 	height: var(--scene-mountains-h);
 	background-image: url("materiale/images/parallax/montagne.svg");
@@ -1130,7 +1166,8 @@ html::after {                        /* 2. montagne */
 	--rise: var(--scene-mountains-rise);
 }
 
-body::before {                       /* 3. skyline */
+body::before {
+	/* 3. skyline */
 	bottom: var(--scene-footer-clearance);
 	height: var(--scene-skyline-h);
 	background-image: url("materiale/images/parallax/skyline.svg");
@@ -1140,7 +1177,8 @@ body::before {                       /* 3. skyline */
 	--rise: var(--scene-skyline-rise);
 }
 
-body::after {                        /* 4. bosco e prato */
+body::after {
+	/* 4. bosco e prato */
 	bottom: 0;
 	/* il disegno sta in alto; la fascia sotto, uguale al footer, riempie solo lo spazio
 	   fra il sentiero e il footer (non copre più i livelli dietro) */
@@ -1156,12 +1194,19 @@ body::after {                        /* 4. bosco e prato */
 }
 
 @keyframes scene-sky {
-	to { transform: translateY(calc(-1 * var(--scene-sky-shift))); }
+	to {
+		transform: translateY(calc(-1 * var(--scene-sky-shift)));
+	}
 }
 
 @keyframes scene-rise {
-	from { transform: translateY(var(--rise)); }
-	to { transform: translateY(0); }
+	from {
+		transform: translateY(var(--rise));
+	}
+
+	to {
+		transform: translateY(0);
+	}
 }
 
 @supports (animation-timeline: scroll()) {
@@ -1182,12 +1227,14 @@ body::after {                        /* 4. bosco e prato */
 
 @media screen and (min-width: 48em) {
 	:root {
-		--scene-footer-clearance: 6rem; /* footer su una riga */
+		--scene-footer-clearance: 6rem;
+		/* footer su una riga */
 	}
 }
 
 /* Modalità a contrasto forzato: niente illustrazioni dietro al testo */
 @media (forced-colors: active) {
+
 	html::before,
 	html::after,
 	body::before,
@@ -1236,7 +1283,7 @@ body::after {                        /* 4. bosco e prato */
 
 	/* Selettore volutamente più specifico di "#menu-toggle:checked ~ #menu-lista",
 	   così il menu resta in riga anche se era aperto prima di allargare la finestra. */
-	#menu #menu-toggle ~ #menu-lista {
+	#menu #menu-toggle~#menu-lista {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
