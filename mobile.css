@@ -21,17 +21,17 @@
 }
 
 :root {
-	--color-crimson: #A31621;
-	--color-crimson-dark: #7A1018;
-	--color-snow: #FCF7F8;
-	--color-mint: #CAE1DF;
-	--color-steelblue: #4E8098;
-	--color-steelblue-dark: #254759;
-	--color-skyblue: #90C2E7;
-	--color-ink: #18222F;
-	--color-ink-muted: #334155;
+	--color-crimson: #3D3D47; /* Slate gray */
+	--color-crimson-dark: #101014; /* Shadow black */
+	--color-snow: #101014; /* Shadow black */
+	--color-mint: #E6E6E6; /* Warm gray */
+	--color-steelblue: #3D3D47; /* Slate gray */
+	--color-steelblue-dark: #101014; /* Shadow black */
+	--color-skyblue: #D0D1DB; /* Light gray-blue */
+	--color-ink: #101014; /* Shadow black */
+	--color-ink-muted: #3D3D47; /* Slate gray */
 	/* Link già visitati: tinta e luminosità diverse dall'inchiostro (viola), contrasto 5,6:1 su mint */
-	--color-visited: #7332A8;
+	--color-visited: #3D3D47; /* Slate gray */
 	--badge-verificato-bg: #dcfce7;
 	--badge-verificato-txt: #136c34;
 	--badge-attesa-bg: #fef3c7;
@@ -78,7 +78,7 @@
 
 html {
 	background-color: var(--color-snow);
-	color: var(--color-ink);
+	color: var(--color-skyblue);
 	font-family: "Lexend", Verdana, "Segoe UI", Arial, sans-serif;
 	font-size: 100%;
 	line-height: 1.5;
@@ -878,4 +878,357 @@ footer {
 	.subbar-container {
 		padding: 0.5em 2em;
 	}
+}
+
+/* ==========================================================================
+   PALETTE MiVAGO - adattamenti di contrasto
+   Shadow black #101014 | Slate gray #3D3D47
+   Light gray-blue #D0D1DB | Warm gray #E6E6E6
+   ========================================================================== */
+
+/* Header e footer: superfici scure con testo chiaro */
+#header-wrapper,
+footer {
+	background-color: var(--color-snow);
+	color: var(--color-skyblue);
+	border-color: var(--color-steelblue);
+}
+
+#brand #logo,
+#logo-title,
+#menu a,
+#menu #currentLink span {
+	color: var(--color-skyblue);
+}
+
+#slogan-ven {
+	color: var(--color-skyblue);
+}
+
+/* Pulsante menu e navigazione */
+#bottoneMenu {
+	background-color: var(--color-steelblue);
+	color: var(--color-skyblue);
+	border-color: var(--color-steelblue);
+}
+
+#menu-lista {
+	background-color: var(--color-steelblue);
+	border-color: var(--color-skyblue);
+}
+
+#menu a:hover,
+#menu a:focus {
+	background-color: var(--color-steelblue);
+	color: var(--color-skyblue);
+}
+
+#menu #currentLink span {
+	background-color: var(--color-skyblue);
+	color: var(--color-snow);
+}
+
+#menu .btn-login {
+	background-color: var(--color-skyblue);
+	color: var(--color-snow);
+}
+
+#menu .btn-login:hover {
+	background-color: var(--color-mint);
+	color: var(--color-snow);
+}
+
+/* La breadcrumb resta chiara per distinguersi dalla testata */
+#barraPercorso {
+	background-color: var(--color-skyblue);
+	color: var(--color-snow);
+}
+
+#breadcrumb a {
+	color: var(--color-snow);
+}
+
+#slogan {
+	color: var(--color-snow);
+}
+
+/* Contenuti e card: superfici Warm gray con testo Shadow black */
+#hero-intro,
+.trip-card,
+.profile-card,
+blockquote {
+	background-color: var(--color-mint);
+	color: var(--color-snow);
+	border-color: var(--color-steelblue);
+}
+
+#hero-intro {
+	border-left-color: var(--color-steelblue);
+}
+
+#hero-intro h1,
+.spec-item dd,
+.trip-destination,
+.profile-card h3,
+blockquote cite {
+	color: var(--color-snow);
+}
+
+.section-header h2,
+.section-header p {
+	color: var(--color-skyblue);
+}
+
+#hero-intro p,
+.trip-card h3 a,
+.profile-card p,
+blockquote p,
+.spec-item dt,
+.section-header p {
+	color: var(--color-ink);
+}
+
+.trip-card h3 a:visited,
+.trip-link:visited {
+	color: var(--color-steelblue);
+}
+
+/* Elementi secondari e specifiche: pannelli Slate gray */
+.trip-specs {
+	background-color: var(--color-steelblue);
+	border-color: var(--color-skyblue);
+}
+
+.trip-specs .spec-item dt,
+.trip-specs .spec-item dd {
+	color: var(--color-skyblue);
+}
+
+.trip-route {
+	background-color: var(--color-skyblue);
+	border-left-color: var(--color-steelblue);
+	color: var(--color-snow);
+}
+
+.trip-card-footer {
+	border-top-color: var(--color-steelblue);
+}
+
+.trip-meta {
+	color: var(--color-ink);
+}
+
+.trip-link {
+	color: var(--color-snow);
+}
+
+.category-jump a,
+.back-to-top {
+	background-color: var(--color-mint);
+	color: var(--color-snow);
+	border-color: var(--color-steelblue);
+}
+
+.category-jump a:hover,
+.back-to-top:hover {
+	background-color: var(--color-skyblue);
+	color: var(--color-snow);
+}
+
+.btn-primary {
+	background-color: var(--color-steelblue);
+	color: var(--color-skyblue);
+	border-color: var(--color-steelblue);
+}
+
+.btn-primary:hover {
+	background-color: var(--color-snow);
+	color: var(--color-skyblue);
+	border-color: var(--color-snow);
+}
+
+.btn-secondary {
+	background-color: var(--color-mint);
+	color: var(--color-snow);
+	border-color: var(--color-steelblue);
+}
+
+.btn-secondary:hover {
+	background-color: var(--color-skyblue);
+	color: var(--color-snow);
+	border-color: var(--color-steelblue);
+}
+
+/* Focus ben visibile su superfici chiare e scure */
+a:focus,
+button:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline-color: var(--color-skyblue);
+}
+
+#header-wrapper a:focus,
+footer a:focus {
+	outline-color: var(--color-mint);
+}
+
+.skip-links a {
+	background-color: var(--color-skyblue);
+	color: var(--color-snow);
+	border-color: var(--color-skyblue);
+}
+
+
+/* ==========================================================================
+   ACCENTI CALDI - Arancio MiVAGO
+   Usato con moderazione per CTA, elementi attivi e dettagli da evidenziare.
+   ========================================================================== */
+:root {
+	--color-accent: #EA481F;
+	--color-accent-ink: #101014;
+}
+
+/* Elementi di identità e orientamento */
+#header-wrapper,
+footer {
+	border-color: var(--color-accent);
+}
+
+#slogan-ven {
+	color: var(--color-accent);
+}
+
+.skip-links a {
+	background-color: var(--color-accent);
+	color: var(--color-accent-ink);
+	border-color: var(--color-accent);
+}
+
+.skip-links a:focus,
+#header-wrapper a:focus,
+footer a:focus,
+#menu-toggle:focus + #bottoneMenu {
+	outline-color: var(--color-accent);
+}
+
+#barraPercorso a:focus {
+	outline-color: var(--color-accent);
+}
+
+/* Navigazione: evidenzia la pagina attiva e l'accesso */
+#menu #currentLink span,
+#menu .btn-login {
+	background-color: var(--color-accent);
+	color: var(--color-accent-ink);
+	border-color: var(--color-accent);
+}
+
+#menu #currentLink span {
+	font-weight: 800;
+}
+
+#menu .btn-login:hover,
+#menu #currentLink span:hover {
+	background-color: var(--color-mint);
+	color: var(--color-ink);
+}
+
+@media screen and (min-width: 60em) {
+	#menu #currentLink span {
+		background-color: var(--color-accent);
+		color: var(--color-accent-ink);
+		border-color: var(--color-accent);
+	}
+
+	#menu .btn-login {
+		background-color: var(--color-accent);
+		color: var(--color-accent-ink);
+		border-color: var(--color-accent);
+	}
+
+	#menu .btn-login:hover {
+		background-color: var(--color-mint);
+		color: var(--color-ink);
+	}
+}
+
+/* Hero e call to action principali */
+#hero-intro {
+	border-left-color: var(--color-accent);
+}
+
+#hero-intro h1,
+.section-header h2 {
+	color: var(--color-accent);
+}
+
+.btn-primary {
+	background-color: var(--color-accent);
+	color: var(--color-accent-ink);
+	border-color: var(--color-accent);
+}
+
+.btn-primary:hover {
+	background-color: var(--color-mint);
+	color: var(--color-ink);
+	border-color: var(--color-accent);
+}
+
+.btn-secondary {
+	border-color: var(--color-accent);
+}
+
+.btn-secondary:hover,
+.category-jump a:hover {
+	background-color: var(--color-accent);
+	color: var(--color-accent-ink);
+	border-color: var(--color-accent);
+}
+
+.category-jump {
+	border-top-color: var(--color-accent);
+}
+
+/* Card: piccoli richiami arancioni per dati e azioni */
+.trip-card-top {
+	border-top: 3px solid var(--color-accent);
+	padding-top: 0.55em;
+}
+
+.trip-destination,
+.spec-item dd {
+	color: var(--color-accent);
+}
+
+.trip-card-footer {
+	border-top-color: var(--color-accent);
+}
+
+.trip-link:hover,
+.trip-card h3 a:hover {
+	color: var(--color-accent);
+}
+
+/* Profili, citazioni e comandi secondari */
+.profile-card h3 {
+	color: var(--color-accent);
+}
+
+blockquote {
+	border-left-color: var(--color-accent);
+}
+
+blockquote cite {
+	color: var(--color-accent);
+}
+
+.back-to-top {
+	border-color: var(--color-accent);
+}
+
+.back-to-top:hover {
+	background-color: var(--color-accent);
+	color: var(--color-accent-ink);
+	border-color: var(--color-accent);
 }
