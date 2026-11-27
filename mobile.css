@@ -1,7 +1,19 @@
 /* ==========================================================================
-   MiVAGO - CSS Mobile First & Responsive Unificato (Sintassi Pura CSS)
+   MiVAGO - CSS Mobile First & Responsive
    Approccio mobile-first: gli stili base valgono per lo smartphone,
    i media query in em aggiungono tablet e desktop.
+
+   COME È ORGANIZZATO
+   1. Palette         -> i soli colori "grezzi" del sito (modificabili qui).
+   2. Token componente -> ogni parte della pagina ha i SUOI colori
+                          (header, menu, breadcrumb, hero, card, footer...).
+                          Per cambiare un solo componente si tocca solo il
+                          suo blocco: nessun'altra parte viene influenzata.
+   3. Regole           -> usano SOLO i token del punto 2, mai colori fissi.
+
+   CONTRASTO (WCAG 2.2 AA): testo normale >= 4,5:1, testo grande e componenti
+   grafici (bordi, focus) >= 3:1. Ogni coppia testo/sfondo qui sotto riporta
+   il rapporto calcolato. Se cambi un colore, ricontrolla la coppia.
    ========================================================================== */
 
 /* Font Lexend (licenza SIL OFL, vedi materiale/fonts/OFL.txt): hosting locale,
@@ -20,27 +32,245 @@
 	box-sizing: border-box;
 }
 
+/* ==========================================================================
+   1. PALETTE
+   ========================================================================== */
 :root {
-	--color-crimson: #3D3D47; /* Slate gray */
-	--color-crimson-dark: #101014; /* Shadow black */
-	--color-snow: #101014; /* Shadow black */
-	--color-mint: #E6E6E6; /* Warm gray */
-	--color-steelblue: #3D3D47; /* Slate gray */
-	--color-steelblue-dark: #101014; /* Shadow black */
-	--color-skyblue: #D0D1DB; /* Light gray-blue */
-	--color-ink: #101014; /* Shadow black */
-	--color-ink-muted: #3D3D47; /* Slate gray */
-	/* Link già visitati: tinta e luminosità diverse dall'inchiostro (viola), contrasto 5,6:1 su mint */
-	--color-visited: #3D3D47; /* Slate gray */
-	--badge-verificato-bg: #dcfce7;
-	--badge-verificato-txt: #136c34;
-	--badge-attesa-bg: #fef3c7;
-	--badge-attesa-txt: #92400e;
+	--palette-ink: #101014;          /* nero quasi puro */
+	--palette-slate: #3D3D47;        /* grigio ardesia */
+	--palette-mist: #D0D1DB;         /* grigio-azzurro chiaro */
+	--palette-warm: #E6E6E6;         /* grigio caldo chiaro */
+	--palette-night: #1F1F26;        /* ink leggermente più chiaro, per pannelli scuri */
+	--palette-orange: #EA481F;       /* accento: SOLO su sfondi scuri (4,9:1 su ink) o come riempimento con testo ink */
+	--palette-orange-deep: #A32B0C;  /* accento per TESTO su sfondi chiari (5,8:1 su warm, 4,8:1 su mist) */
+	--palette-visited-dark: #B9BAC9; /* link già visitati su sfondo scuro (9,9:1 su ink) */
+
+	--palette-green-bg: #DCFCE7;
+	--palette-green-text: #136C34;   /* 5,9:1 */
+	--palette-amber-bg: #FEF3C7;
+	--palette-amber-text: #92400E;   /* 6,4:1 */
+
 	--radius-sm: 6px;
 	--radius-md: 12px;
 	--radius-lg: 16px;
 }
 
+/* ==========================================================================
+   2. TOKEN PER COMPONENTE
+   Ogni gruppo è indipendente. Le righe "su ..." indicano lo sfondo contro
+   cui il colore è stato verificato.
+   ========================================================================== */
+:root {
+	/* --- Pagina (sfondo scuro dietro a tutto il contenuto) --- */
+	--page-bg: var(--palette-ink);
+	--page-text: var(--palette-mist);                 /* 12,5:1 */
+	--page-heading: var(--palette-orange);            /* 4,9:1 - titoli liberi nel <main> */
+	--page-link: var(--palette-warm);                 /* link nei testi correnti */
+	--page-link-visited: var(--palette-visited-dark);
+	--page-link-hover: var(--palette-orange);
+	--page-focus: var(--palette-warm);
+
+	/* --- Link "Salta al contenuto" --- */
+	--skip-bg: var(--palette-orange);
+	--skip-text: var(--palette-ink);                  /* 4,9:1 */
+	--skip-border: var(--palette-orange);
+	--skip-focus: var(--palette-warm);
+
+	/* --- Header (logo + menu) --- */
+	--header-bg: var(--palette-ink);
+	--header-border: var(--palette-orange);
+	--header-focus: var(--palette-warm);
+	--logo-title: var(--palette-mist);                /* 12,5:1 */
+	--logo-slogan: var(--palette-orange);             /* 4,9:1 */
+
+	/* --- Pulsante "Menu" (solo mobile) --- */
+	--menu-button-bg: var(--palette-slate);
+	--menu-button-text: var(--palette-warm);          /* 8,6:1 */
+	--menu-button-border: var(--palette-mist);
+
+	/* --- Menu: contenitore dell'elenco (solo mobile) --- */
+	--menu-list-bg: var(--palette-night);
+	--menu-list-border: var(--palette-mist);
+	--menu-list-divider: var(--palette-slate);
+
+	/* --- Menu: voci di navigazione --- */
+	--menu-link-bg: var(--palette-night);
+	--menu-link-text: var(--palette-mist);            /* 11,3:1 */
+	--menu-link-border: var(--palette-slate);         /* solo desktop */
+	--menu-link-hover-bg: var(--palette-slate);
+	--menu-link-hover-text: var(--palette-warm);      /* 8,6:1 */
+	--menu-link-hover-border: var(--palette-mist);
+
+	/* --- Menu: pagina corrente --- */
+	--menu-current-bg: var(--palette-mist);
+	--menu-current-text: var(--palette-ink);          /* 12,5:1 */
+	--menu-current-border: var(--palette-mist);
+	--menu-current-bar: var(--palette-orange);        /* barra di evidenza sotto la voce */
+
+	/* --- Menu: pulsante Login --- */
+	--menu-login-bg: var(--palette-orange);
+	--menu-login-text: var(--palette-ink);            /* 4,9:1 */
+	--menu-login-border: var(--palette-orange);
+	--menu-login-hover-bg: var(--palette-warm);
+	--menu-login-hover-text: var(--palette-ink);      /* 15,6:1 */
+	--menu-login-hover-border: var(--palette-warm);
+
+	/* --- Barra breadcrumb + slogan tradotto --- */
+	--crumb-bg: var(--palette-mist);
+	--crumb-text: var(--palette-ink);                 /* 12,5:1 */
+	--crumb-border-top: var(--palette-slate);
+	--crumb-link: var(--palette-ink);
+	--crumb-link-hover: var(--palette-orange-deep);   /* 4,8:1 su mist */
+	--crumb-focus: var(--palette-ink);                /* l'arancione qui sarebbe 2,5:1 */
+	--slogan-text: var(--palette-ink);
+
+	/* --- Hero (riquadro introduttivo chiaro) --- */
+	--hero-bg: var(--palette-warm);
+	--hero-border: var(--palette-slate);
+	--hero-accent-border: var(--palette-orange);
+	--hero-heading: var(--palette-orange-deep);       /* 5,8:1 */
+	--hero-text: var(--palette-ink);                  /* 15,6:1 */
+	--hero-focus: var(--palette-ink);
+
+	/* --- Pulsante primario --- */
+	--btn-primary-bg: var(--palette-orange);
+	--btn-primary-text: var(--palette-ink);           /* 4,9:1 */
+	--btn-primary-border: var(--palette-orange);
+	--btn-primary-hover-bg: var(--palette-ink);
+	--btn-primary-hover-text: var(--palette-warm);    /* 15,6:1 */
+	--btn-primary-hover-border: var(--palette-ink);
+
+	/* --- Pulsante secondario --- */
+	--btn-secondary-bg: var(--palette-warm);
+	--btn-secondary-text: var(--palette-ink);         /* 15,6:1 */
+	--btn-secondary-border: var(--palette-slate);
+	--btn-secondary-hover-bg: var(--palette-mist);
+	--btn-secondary-hover-text: var(--palette-ink);   /* 12,5:1 */
+	--btn-secondary-hover-border: var(--palette-ink);
+
+	/* --- Indice rapido categorie (dentro l'hero) --- */
+	--jump-border-top: var(--palette-slate);
+	--jump-label: var(--palette-ink);
+	--chip-bg: var(--palette-mist);
+	--chip-text: var(--palette-ink);                  /* 12,5:1 */
+	--chip-border: var(--palette-slate);
+	--chip-hover-bg: var(--palette-orange);
+	--chip-hover-text: var(--palette-ink);            /* 4,9:1 */
+	--chip-hover-border: var(--palette-ink);
+
+	/* --- Sfondo parallasse (4 livelli: cielo, montagne, skyline, bosco) ---
+	   I valori sono di quanto ogni livello "sale" mentre si scorre la pagina:
+	   più è vicino, più si muove. Mettere 0% su un livello lo rende fisso. */
+	--scene-sky-shift: 16vh;           /* il cielo scorre verso l'alto di questo valore */
+	--scene-mountains-rise: 12%;      /* % della propria altezza */
+	--scene-skyline-rise: 25%;
+	--scene-forest-rise: 40%;
+	/* Altezza del footer: la scena viene alzata di questo valore, così il
+	   sentiero e il prato restano visibili sopra il footer a fine pagina.
+	   Se cambi il contenuto o la dimensione del footer, aggiusta questo valore. */
+	--scene-footer-clearance: 13rem;  /* smartphone: footer su più righe */
+
+	/* Cielo: gradiente dall'alto verso l'orizzonte */
+	--scene-sky-top: #101014;
+	--scene-sky-mid: #1B1B22;
+	--scene-sky-low: #34303A;
+	--scene-sky-horizon: #5B3A38;
+
+	/* Sole: posizione e dimensione. Sta sempre appena sopra le montagne,
+	   qualunque sia la forma della finestra. 0.78 = quanto è "dentro" le montagne
+	   (più basso = più alto nel cielo). */
+	--scene-sun-color: #EA481F;
+	--scene-sun-glow: rgba(234, 72, 31, 0.42);
+	--scene-sun-glow-fade: rgba(234, 72, 31, 0);
+	--scene-sun-radius: clamp(2.5rem, 7vmin, 5rem);
+	--scene-sun-x: 70%;
+
+	/* Altezza dei livelli (la scena si adatta a larghezza e altezza della finestra) */
+	--scene-mountains-h: clamp(30vh, 32.5vw, 58vh);
+	--scene-skyline-h: clamp(18vh, 18.75vw, 34vh);
+	--scene-forest-h: clamp(14vh, 16.25vw, 28vh);
+	--scene-sun-y: calc(100vh - var(--scene-footer-clearance) - var(--scene-mountains-h) * 0.48);
+
+	/* --- Intestazioni di sezione (su sfondo pagina scuro) --- */
+	--section-panel-bg: rgba(16, 16, 20, 0.96); /* pannello che isola il testo dall'illustrazione */
+	--section-panel-border: var(--palette-orange);
+	--section-heading: var(--palette-orange);         /* 4,9:1 su ink */
+	--section-text: var(--palette-mist);              /* 12,5:1 su ink */
+
+	/* --- Card itinerario --- */
+	--card-bg: var(--palette-warm);
+	--card-border: var(--palette-slate);
+	--card-top-border: var(--palette-orange);
+	--card-text: var(--palette-ink);                  /* 15,6:1 */
+	--card-muted: var(--palette-slate);               /* 8,6:1 */
+	--card-destination: var(--palette-orange-deep);   /* 5,8:1 */
+	--card-focus: var(--palette-ink);
+
+	/* --- Card: titolo (link) --- */
+	--card-title-link: var(--palette-ink);
+	--card-title-visited: var(--palette-slate);
+	--card-title-hover: var(--palette-orange-deep);
+
+	/* --- Card: pannello specifiche (Durata, Budget...) --- */
+	--specs-bg: var(--palette-ink);
+	--specs-border: var(--palette-slate);
+	--specs-label: var(--palette-mist);               /* 12,5:1 */
+	--specs-value: var(--palette-orange);             /* 4,9:1 su ink */
+
+	/* --- Card: percorso (elenco tappe) --- */
+	--route-bg: var(--palette-mist);
+	--route-border: var(--palette-slate);
+	--route-text: var(--palette-ink);                 /* 12,5:1 */
+
+	/* --- Card: piede (autore, data, "Leggi tappe") --- */
+	--card-footer-border: var(--palette-slate);
+	--card-meta: var(--palette-slate);
+	--card-author: var(--palette-ink);
+	--card-cta: var(--palette-ink);
+	--card-cta-visited: var(--palette-slate);
+	--card-cta-hover: var(--palette-orange-deep);
+
+	/* --- Badge di stato --- */
+	--badge-verified-bg: var(--palette-green-bg);
+	--badge-verified-text: var(--palette-green-text);
+	--badge-pending-bg: var(--palette-amber-bg);
+	--badge-pending-text: var(--palette-amber-text);
+
+	/* --- Profili (Chi siamo) --- */
+	--profile-bg: var(--palette-warm);
+	--profile-border: var(--palette-slate);
+	--profile-heading: var(--palette-orange-deep);    /* 5,8:1 */
+	--profile-text: var(--palette-ink);
+
+	/* --- Citazioni --- */
+	--quote-bg: var(--palette-warm);
+	--quote-border: var(--palette-slate);
+	--quote-accent-border: var(--palette-orange);
+	--quote-text: var(--palette-ink);
+	--quote-cite: var(--palette-orange-deep);         /* 5,8:1 */
+
+	/* --- Link "Torna su" (su sfondo pagina scuro) --- */
+	--top-bg: var(--palette-warm);
+	--top-text: var(--palette-ink);                   /* 15,6:1 */
+	--top-border: var(--palette-orange);
+	--top-hover-bg: var(--palette-orange);
+	--top-hover-text: var(--palette-ink);             /* 4,9:1 */
+	--top-hover-border: var(--palette-warm);
+	--top-focus: var(--palette-warm);
+
+	/* --- Footer --- */
+	--footer-bg: var(--palette-ink);
+	--footer-text: var(--palette-mist);               /* 12,5:1 */
+	--footer-border: var(--palette-orange);
+	--footer-link: var(--palette-warm);
+	--footer-link-visited: var(--palette-visited-dark);
+	--footer-link-hover: var(--palette-orange);
+	--footer-focus: var(--palette-warm);
+}
+
+/* ==========================================================================
+   3. REGOLE
+   ========================================================================== */
 .sr-only {
 	position: absolute;
 	width: 1px;
@@ -57,32 +287,32 @@
 	position: absolute;
 	top: -999px;
 	left: 1em;
-	background-color: var(--color-crimson);
-	color: var(--color-snow);
+	background-color: var(--skip-bg);
+	color: var(--skip-text);
 	padding: 0.8em 1.2em;
 	z-index: 1000;
 	font-weight: bold;
 	text-decoration: none;
 	border-radius: var(--radius-sm);
-	border: 2px solid var(--color-snow);
+	border: 2px solid var(--skip-border);
 	min-height: 44px;
 	display: inline-flex;
 	align-items: center;
+	--focus-color: var(--skip-focus);
 }
 
 .skip-links a:focus {
 	top: 1em;
-	outline: 3px solid var(--color-skyblue);
-	outline-offset: 2px;
 }
 
 html {
-	background-color: var(--color-snow);
-	color: var(--color-skyblue);
+	background-color: var(--page-bg);
+	color: var(--page-text);
 	font-family: "Lexend", Verdana, "Segoe UI", Arial, sans-serif;
 	font-size: 100%;
 	line-height: 1.5;
 	text-align: left;
+	--focus-color: var(--page-focus);
 }
 
 body {
@@ -92,19 +322,16 @@ body {
 	min-height: 100dvh;
 }
 
-/* Focus visibile e ad alto contrasto (WCAG 2.2) */
-a:focus, button:focus, input:focus, select:focus, textarea:focus {
-	outline: 3px solid var(--color-ink);
-	outline-offset: 2px;
-}
-
-#header-wrapper a:focus, footer a:focus {
-	outline: 3px solid var(--color-skyblue);
-	outline-offset: 2px;
-}
-
-#barraPercorso a:focus {
-	outline: 3px solid var(--color-crimson);
+/* Focus visibile (WCAG 2.2): il colore dell'anello arriva dal componente in
+   cui si trova l'elemento (--focus-color), così è sempre contrastato con lo
+   sfondo locale. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+#menu-toggle:focus-visible + #bottoneMenu {
+	outline: 3px solid var(--focus-color);
 	outline-offset: 2px;
 }
 
@@ -115,6 +342,25 @@ a:focus, button:focus, input:focus, select:focus, textarea:focus {
    "Debrief" a elenco puntato) si marcano con class="elenco"; le liste di
    navigazione e i componenti hanno invece i propri stili.
    ========================================================================== */
+/* :where() azzera la specificità: ogni componente può sovrascrivere questi stili generici */
+:where(main h1, main h2, main h3) {
+	color: var(--page-heading);
+}
+
+:where(main a) {
+	color: var(--page-link);
+	text-decoration: underline;
+}
+
+:where(main a):visited {
+	color: var(--page-link-visited);
+}
+
+:where(main a):hover {
+	color: var(--page-link-hover);
+	text-decoration-thickness: 3px;
+}
+
 main p {
 	max-width: 65ch;
 }
@@ -137,9 +383,9 @@ main .elenco + p {
    HEADER & TOP NAV-BAR
    ========================================================================== */
 #header-wrapper {
-	background-color: var(--color-crimson);
-	color: var(--color-snow);
-	border-bottom: 4px solid var(--color-steelblue);
+	background-color: var(--header-bg);
+	border-bottom: 4px solid var(--header-border);
+	--focus-color: var(--header-focus);
 }
 
 .navbar-container {
@@ -156,7 +402,7 @@ main .elenco + p {
 /* Il logo è un <div> in home e un <a> nelle altre pagine (stesso id) */
 #brand #logo {
 	text-decoration: none;
-	color: var(--color-snow);
+	color: var(--logo-title);
 	display: flex;
 	flex-direction: column;
 	min-height: 44px;
@@ -166,14 +412,14 @@ main .elenco + p {
 #logo-title {
 	font-size: 2em;
 	font-weight: 800;
-	color: var(--color-snow);
+	color: var(--logo-title);
 	line-height: 1.1;
 }
 
 #slogan-ven {
 	font-size: 0.875rem;
 	letter-spacing: 0.06em;
-	color: var(--color-mint);
+	color: var(--logo-slogan);
 	margin-top: 0.15em;
 }
 
@@ -189,26 +435,21 @@ main .elenco + p {
 	min-height: 44px;
 	min-width: 44px;
 	padding: 0.55em 1.1em;
-	background-color: var(--color-snow);
-	color: var(--color-crimson);
+	background-color: var(--menu-button-bg);
+	color: var(--menu-button-text);
 	font-weight: bold;
 	cursor: pointer;
 	border-radius: var(--radius-sm);
-	border: 2px solid var(--color-snow);
+	border: 2px solid var(--menu-button-border);
 	font-size: 0.95em;
-}
-
-#menu-toggle:focus + #bottoneMenu {
-	outline: 3px solid var(--color-skyblue);
-	outline-offset: 2px;
 }
 
 #menu-lista {
 	display: none;
 	width: 100%;
 	list-style: none;
-	background-color: var(--color-crimson-dark);
-	border: 1px solid var(--color-skyblue);
+	background-color: var(--menu-list-bg);
+	border: 1px solid var(--menu-list-border);
 	border-radius: var(--radius-sm);
 	overflow: hidden;
 }
@@ -219,50 +460,64 @@ main .elenco + p {
 }
 
 #menu li {
-	border-bottom: 1px solid rgba(252, 247, 248, 0.15);
+	border-bottom: 1px solid var(--menu-list-divider);
 }
 
 #menu li:last-child {
 	border-bottom: none;
 }
 
-#menu a, #menu #currentLink span {
+#menu a,
+#menu #currentLink span {
 	display: flex;
 	align-items: center;
 	min-height: 44px;
 	padding: 0.65em 1.1em;
 	text-decoration: none;
-	color: var(--color-snow);
 	font-size: 0.95em;
 	font-weight: 600;
 }
 
+#menu a {
+	background-color: var(--menu-link-bg);
+	color: var(--menu-link-text);
+}
+
 #menu a:hover {
-	background-color: var(--color-steelblue-dark);
+	background-color: var(--menu-link-hover-bg);
+	color: var(--menu-link-hover-text);
+}
+
+/* Nel menu mobile l'elenco ha overflow: hidden, quindi l'anello di focus
+   va disegnato all'interno della voce per non essere tagliato. */
+#menu-lista a:focus-visible {
+	outline-offset: -4px;
 }
 
 #menu #currentLink span {
-	background-color: var(--color-skyblue);
-	color: var(--color-ink);
+	background-color: var(--menu-current-bg);
+	color: var(--menu-current-text);
 	font-weight: 800;
+	box-shadow: inset 0 -4px 0 var(--menu-current-bar);
 }
 
 #menu .btn-login {
-	background-color: var(--color-mint);
-	color: var(--color-ink);
+	background-color: var(--menu-login-bg);
+	color: var(--menu-login-text);
 	font-weight: 800;
 }
 
 #menu .btn-login:hover {
-	background-color: var(--color-snow);
-	color: var(--color-crimson);
+	background-color: var(--menu-login-hover-bg);
+	color: var(--menu-login-hover-text);
 }
 
 /* Barra Breadcrumb & Sottotitolo */
 #barraPercorso {
-	background-color: var(--color-skyblue);
-	color: var(--color-ink);
-	border-top: 1px solid rgba(24, 34, 47, 0.12);
+	background-color: var(--crumb-bg);
+	color: var(--crumb-text);
+	border-top: 1px solid var(--crumb-border-top);
+	--focus-color: var(--crumb-focus);
 }
 
 .subbar-container {
@@ -304,9 +559,14 @@ main .elenco + p {
 }
 
 #breadcrumb a {
-	color: var(--color-crimson-dark);
+	color: var(--crumb-link);
 	font-weight: bold;
 	text-decoration: underline;
+}
+
+#breadcrumb a:hover {
+	color: var(--crumb-link-hover);
+	text-decoration-thickness: 3px;
 }
 
 #breadcrumb [aria-current="page"] {
@@ -314,7 +574,7 @@ main .elenco + p {
 }
 
 #slogan {
-	color: var(--color-ink);
+	color: var(--slogan-text);
 	font-weight: 600;
 }
 
@@ -336,22 +596,24 @@ main .elenco + p {
 
 /* Hero Intro & Indice Rapido Categorie */
 #hero-intro {
-	background-color: var(--color-mint);
+	background-color: var(--hero-bg);
+	color: var(--hero-text);
 	padding: 1.5em;
 	border-radius: var(--radius-md);
-	border: 1px solid var(--color-steelblue);
-	border-left: 6px solid var(--color-crimson);
+	border: 1px solid var(--hero-border);
+	border-left: 6px solid var(--hero-accent-border);
+	--focus-color: var(--hero-focus);
 }
 
 #hero-intro h1 {
 	font-size: 1.8em;
 	line-height: 1.3;
 	margin-bottom: 0.4em;
-	color: var(--color-crimson);
+	color: var(--hero-heading);
 }
 
 #hero-intro p {
-	color: var(--color-ink);
+	color: var(--hero-text);
 	font-size: 1.02em;
 	max-width: 65ch;
 }
@@ -363,51 +625,48 @@ main .elenco + p {
 	margin-top: 1.2em;
 }
 
-.btn-primary {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 44px;
-	background-color: var(--color-crimson);
-	color: var(--color-snow);
-	text-decoration: none;
-	font-weight: bold;
-	padding: 0.65em 1.3em;
-	border-radius: var(--radius-sm);
-	font-size: 0.95em;
-	border: 2px solid var(--color-crimson);
-}
-
-.btn-primary:hover {
-	background-color: var(--color-crimson-dark);
-	border-color: var(--color-crimson-dark);
-}
-
+.btn-primary,
 .btn-secondary {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	min-height: 44px;
-	background-color: var(--color-snow);
-	color: var(--color-crimson-dark);
 	text-decoration: none;
 	font-weight: bold;
 	padding: 0.65em 1.3em;
 	border-radius: var(--radius-sm);
 	font-size: 0.95em;
-	border: 2px solid var(--color-crimson);
+	border: 2px solid transparent;
+}
+
+.btn-primary {
+	background-color: var(--btn-primary-bg);
+	color: var(--btn-primary-text);
+	border-color: var(--btn-primary-border);
+}
+
+.btn-primary:hover {
+	background-color: var(--btn-primary-hover-bg);
+	color: var(--btn-primary-hover-text);
+	border-color: var(--btn-primary-hover-border);
+}
+
+.btn-secondary {
+	background-color: var(--btn-secondary-bg);
+	color: var(--btn-secondary-text);
+	border-color: var(--btn-secondary-border);
 }
 
 .btn-secondary:hover {
-	background-color: var(--color-skyblue);
-	color: var(--color-ink);
-	border-color: var(--color-steelblue);
+	background-color: var(--btn-secondary-hover-bg);
+	color: var(--btn-secondary-hover-text);
+	border-color: var(--btn-secondary-hover-border);
 }
 
 .category-jump {
 	margin-top: 1.3em;
 	padding-top: 1em;
-	border-top: 1px solid var(--color-steelblue);
+	border-top: 1px solid var(--jump-border-top);
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -417,7 +676,7 @@ main .elenco + p {
 .jump-label {
 	font-size: 0.9rem;
 	font-weight: 700;
-	color: var(--color-ink);
+	color: var(--jump-label);
 }
 
 .category-jump ul {
@@ -432,9 +691,9 @@ main .elenco + p {
 	align-items: center;
 	min-height: 44px;
 	padding: 0.35em 0.85em;
-	background-color: var(--color-snow);
-	color: var(--color-ink);
-	border: 1px solid var(--color-steelblue);
+	background-color: var(--chip-bg);
+	color: var(--chip-text);
+	border: 1px solid var(--chip-border);
 	border-radius: var(--radius-sm);
 	font-size: 0.9rem;
 	font-weight: 600;
@@ -442,11 +701,22 @@ main .elenco + p {
 }
 
 .category-jump a:hover {
-	background-color: var(--color-skyblue);
-	color: var(--color-ink);
+	background-color: var(--chip-hover-bg);
+	color: var(--chip-hover-text);
+	border-color: var(--chip-hover-border);
 }
 
-/* Intestazioni Sezioni */
+/* Intestazioni Sezioni (sfondo pagina scuro) */
+/* Il pannello garantisce il contrasto qualunque sia la parte di scena sottostante.
+   .pannello si può usare anche su testi liberi delle altre pagine (Chi siamo...). */
+.section-header,
+.pannello {
+	background-color: var(--section-panel-bg);
+	border-left: 4px solid var(--section-panel-border);
+	border-radius: 0 var(--radius-md) var(--radius-md) 0;
+	padding: 0.8em 1.1em;
+}
+
 .section-header {
 	margin-bottom: 1em;
 }
@@ -454,12 +724,12 @@ main .elenco + p {
 .section-header h2 {
 	font-size: 1.45em;
 	line-height: 1.3;
-	color: var(--color-crimson);
+	color: var(--section-heading);
 	margin-bottom: 0.2em;
 }
 
 .section-header p {
-	color: var(--color-ink-muted);
+	color: var(--section-text);
 	font-size: 0.95em;
 	max-width: 65ch;
 }
@@ -477,13 +747,15 @@ main .elenco + p {
 }
 
 .trip-card {
-	background-color: var(--color-mint);
-	border: 1px solid var(--color-steelblue);
+	background-color: var(--card-bg);
+	color: var(--card-text);
+	border: 1px solid var(--card-border);
 	border-radius: var(--radius-lg);
 	padding: 1.3em;
 	display: flex;
 	flex-direction: column;
 	gap: 0.9em;
+	--focus-color: var(--card-focus);
 }
 
 .trip-card-top {
@@ -492,12 +764,14 @@ main .elenco + p {
 	justify-content: space-between;
 	align-items: center;
 	gap: 0.5em;
+	border-top: 3px solid var(--card-top-border);
+	padding-top: 0.55em;
 }
 
 .trip-destination {
 	font-size: 0.875rem;
 	font-weight: bold;
-	color: var(--color-crimson-dark);
+	color: var(--card-destination);
 }
 
 .trip-card h3 {
@@ -506,49 +780,50 @@ main .elenco + p {
 }
 
 .trip-card h3 a {
-	color: var(--color-ink);
+	color: var(--card-title-link);
 	text-decoration: underline;
 }
 
 .trip-card h3 a:visited {
-	color: var(--color-visited);
+	color: var(--card-title-visited);
 }
 
 .trip-card h3 a:hover {
-	color: var(--color-crimson);
+	color: var(--card-title-hover);
+	text-decoration-thickness: 3px;
 }
 
 .trip-specs {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.6em;
-	background-color: var(--color-snow);
+	background-color: var(--specs-bg);
 	padding: 0.8em;
 	border-radius: var(--radius-md);
-	border: 1px solid var(--color-skyblue);
+	border: 1px solid var(--specs-border);
 }
 
 .spec-item dt {
 	font-size: 0.875rem;
-	color: var(--color-ink-muted);
+	color: var(--specs-label);
 	font-weight: 700;
 }
 
 .spec-item dd {
 	font-size: 0.95em;
 	font-weight: 800;
-	color: var(--color-crimson);
+	color: var(--specs-value);
 	overflow-wrap: break-word;
 }
 
 /* Percorso: elenco numerato delle tappe (ordine = ordine del viaggio) */
 .trip-route {
 	font-size: 0.9rem;
-	background-color: rgba(144, 194, 231, 0.35);
-	border-left: 3px solid var(--color-steelblue);
+	background-color: var(--route-bg);
+	border-left: 3px solid var(--route-border);
 	padding: 0.55em 0.75em;
 	border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-	color: var(--color-ink);
+	color: var(--route-text);
 	max-width: 65ch;
 }
 
@@ -573,18 +848,19 @@ main .elenco + p {
 	align-items: center;
 	gap: 0.5em;
 	padding-top: 0.7em;
-	border-top: 1px solid var(--color-steelblue);
+	border-top: 1px solid var(--card-footer-border);
 	font-size: 0.875rem;
 }
 
 .trip-meta {
 	display: flex;
 	flex-direction: column;
-	color: var(--color-ink-muted);
+	color: var(--card-meta);
 }
 
 .trip-author {
 	font-weight: 700;
+	color: var(--card-author);
 }
 
 .trip-link {
@@ -592,7 +868,7 @@ main .elenco + p {
 	align-items: center;
 	min-height: 44px;
 	padding: 0.25em 0.4em;
-	color: var(--color-crimson-dark);
+	color: var(--card-cta);
 	font-weight: 800;
 	text-decoration: underline;
 	white-space: nowrap;
@@ -611,11 +887,12 @@ main .elenco + p {
 }
 
 .trip-link:visited {
-	color: var(--color-visited);
+	color: var(--card-cta-visited);
 }
 
 .trip-link:hover {
-	color: var(--color-ink);
+	color: var(--card-cta-hover);
+	text-decoration-thickness: 3px;
 }
 
 /* Badge di stato: colore + testo + icona (WCAG 1.4.1), icone disegnate in CSS */
@@ -643,9 +920,9 @@ main .elenco + p {
 }
 
 .badge-verificato {
-	background-color: var(--badge-verificato-bg);
-	color: var(--badge-verificato-txt);
-	border: 1px solid var(--badge-verificato-txt);
+	background-color: var(--badge-verified-bg);
+	color: var(--badge-verified-text);
+	border: 1px solid var(--badge-verified-text);
 }
 
 .badge-verificato::before {
@@ -654,9 +931,9 @@ main .elenco + p {
 
 /* "In attesa": non compare in home, ma serve in "I miei viaggi" e nel pannello admin */
 .badge-attesa {
-	background-color: var(--badge-attesa-bg);
-	color: var(--badge-attesa-txt);
-	border: 1px solid var(--badge-attesa-txt);
+	background-color: var(--badge-pending-bg);
+	color: var(--badge-pending-text);
+	border: 1px solid var(--badge-pending-text);
 }
 
 .badge-attesa::before {
@@ -673,38 +950,42 @@ main .elenco + p {
 }
 
 .profile-card {
-	background-color: var(--color-mint);
-	border: 1px solid var(--color-steelblue);
+	background-color: var(--profile-bg);
+	color: var(--profile-text);
+	border: 1px solid var(--profile-border);
 	padding: 1.2em;
 	border-radius: var(--radius-md);
+	--focus-color: var(--card-focus);
 }
 
 .profile-card h3 {
 	font-size: 1.08em;
-	color: var(--color-crimson-dark);
+	color: var(--profile-heading);
 	margin-bottom: 0.4em;
 }
 
 .profile-card p {
-	color: var(--color-ink);
+	color: var(--profile-text);
 	font-size: 0.92em;
 	line-height: 1.55;
 	max-width: 65ch;
 }
 
 blockquote {
-	background-color: var(--color-mint);
-	border-left: 5px solid var(--color-crimson);
-	border-top: 1px solid var(--color-steelblue);
-	border-right: 1px solid var(--color-steelblue);
-	border-bottom: 1px solid var(--color-steelblue);
+	background-color: var(--quote-bg);
+	color: var(--quote-text);
+	border-left: 5px solid var(--quote-accent-border);
+	border-top: 1px solid var(--quote-border);
+	border-right: 1px solid var(--quote-border);
+	border-bottom: 1px solid var(--quote-border);
 	padding: 1.1em 1.3em;
 	font-style: normal;
 	border-radius: 0 var(--radius-md) var(--radius-md) 0;
+	--focus-color: var(--card-focus);
 }
 
 blockquote p {
-	color: var(--color-ink);
+	color: var(--quote-text);
 	max-width: 65ch;
 }
 
@@ -715,13 +996,14 @@ blockquote cite {
 	font-size: 0.9em;
 	font-weight: bold;
 	margin-top: 0.4em;
-	color: var(--color-crimson-dark);
+	color: var(--quote-cite);
 }
 
 /* Collegamento rapido Torna su */
 .back-to-top-wrapper {
 	display: flex;
 	justify-content: flex-end;
+	--focus-color: var(--top-focus);
 }
 
 .back-to-top {
@@ -731,9 +1013,9 @@ blockquote cite {
 	min-height: 44px;
 	min-width: 44px;
 	padding: 0.55em 1.1em;
-	background-color: var(--color-mint);
-	color: var(--color-ink);
-	border: 1px solid var(--color-steelblue);
+	background-color: var(--top-bg);
+	color: var(--top-text);
+	border: 2px solid var(--top-border);
 	border-radius: var(--radius-sm);
 	font-size: 0.9rem;
 	font-weight: 700;
@@ -753,18 +1035,35 @@ blockquote cite {
 }
 
 .back-to-top:hover {
-	background-color: var(--color-skyblue);
+	background-color: var(--top-hover-bg);
+	color: var(--top-hover-text);
+	border-color: var(--top-hover-border);
 }
 
 /* ==========================================================================
    FOOTER
    ========================================================================== */
 footer {
-	background-color: var(--color-crimson);
-	color: var(--color-snow);
+	background-color: var(--footer-bg);
+	color: var(--footer-text);
 	padding: 1.5em 1em;
 	margin-top: auto;
-	border-top: 4px solid var(--color-steelblue);
+	border-top: 4px solid var(--footer-border);
+	--focus-color: var(--footer-focus);
+}
+
+footer a {
+	color: var(--footer-link);
+	text-decoration: underline;
+}
+
+footer a:visited {
+	color: var(--footer-link-visited);
+}
+
+footer a:hover {
+	color: var(--footer-link-hover);
+	text-decoration-thickness: 3px;
 }
 
 .footer-content {
@@ -779,6 +1078,122 @@ footer {
 .imgValidCode {
 	height: 31px;
 	width: 88px;
+}
+
+/* ==========================================================================
+   SFONDO PARALLASSE
+   Quattro livelli fissi disegnati con i soli pseudo-elementi di <html> e <body>
+   (nessuna modifica all'HTML), dal più lontano al più vicino:
+   cielo -> montagne -> skyline -> bosco. Le immagini sono in
+   materiale/images/parallax/ e si modificano come normali file SVG.
+   Il movimento usa lo scorrimento della pagina (animation-timeline) e c'è
+   solo se il browser lo supporta e l'utente non ha chiesto "riduci movimento":
+   altrimenti la scena resta ferma e completa.
+   ========================================================================== */
+html::before,
+html::after,
+body::before,
+body::after {
+	content: "";
+	position: fixed;
+	left: 0;
+	right: 0;
+	pointer-events: none;
+	background-repeat: no-repeat;
+	background-size: cover;
+	background-position: center bottom;
+}
+
+html::before {                       /* 1. cielo, sole, stelle, nuvole, aereo */
+	top: 0;
+	height: 106vh;
+	z-index: -4;
+	background-image:
+		radial-gradient(circle at var(--scene-sun-x) var(--scene-sun-y), var(--scene-sun-color) 0 var(--scene-sun-radius), transparent calc(var(--scene-sun-radius) + 1px)),
+		radial-gradient(circle at var(--scene-sun-x) var(--scene-sun-y), var(--scene-sun-glow), var(--scene-sun-glow-fade) calc(var(--scene-sun-radius) * 5)),
+		url("materiale/images/parallax/cielo.svg"),
+		linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-mid) 35%, var(--scene-sky-low) 60%, var(--scene-sky-horizon) 88%);
+	background-size: auto, auto, cover, auto;
+	background-position: 0 0, 0 0, 70% top, 0 0;
+}
+
+/* Montagne, skyline e bosco si ripetono in orizzontale (le immagini sono
+   disegnate con i bordi combacianti): mantengono sempre le proporzioni e
+   non vengono mai tagliate in alto, su qualsiasi finestra. */
+html::after {                        /* 2. montagne */
+	bottom: var(--scene-footer-clearance);
+	height: var(--scene-mountains-h);
+	background-image: url("materiale/images/parallax/montagne.svg");
+	background-size: auto 100%;
+	background-repeat: repeat-x;
+	z-index: -3;
+	--rise: var(--scene-mountains-rise);
+}
+
+body::before {                       /* 3. skyline */
+	bottom: var(--scene-footer-clearance);
+	height: var(--scene-skyline-h);
+	background-image: url("materiale/images/parallax/skyline.svg");
+	background-size: auto 100%;
+	background-repeat: repeat-x;
+	z-index: -2;
+	--rise: var(--scene-skyline-rise);
+}
+
+body::after {                        /* 4. bosco e prato */
+	bottom: 0;
+	/* il disegno sta in alto; la fascia sotto, uguale al footer, riempie solo lo spazio
+	   fra il sentiero e il footer (non copre più i livelli dietro) */
+	height: calc(var(--scene-forest-h) + var(--scene-footer-clearance));
+	background-image:
+		url("materiale/images/parallax/bosco.svg"),
+		linear-gradient(var(--footer-bg), var(--footer-bg));
+	background-size: auto calc(100% - var(--scene-footer-clearance)), 100% var(--scene-footer-clearance);
+	background-position: center top, center bottom;
+	background-repeat: repeat-x, no-repeat;
+	z-index: -1;
+	--rise: var(--scene-forest-rise);
+}
+
+@keyframes scene-sky {
+	to { transform: translateY(calc(-1 * var(--scene-sky-shift))); }
+}
+
+@keyframes scene-rise {
+	from { transform: translateY(var(--rise)); }
+	to { transform: translateY(0); }
+}
+
+@supports (animation-timeline: scroll()) {
+	@media (prefers-reduced-motion: no-preference) {
+		html::before {
+			animation: scene-sky linear both;
+			animation-timeline: scroll(root);
+		}
+
+		html::after,
+		body::before,
+		body::after {
+			animation: scene-rise linear both;
+			animation-timeline: scroll(root);
+		}
+	}
+}
+
+@media screen and (min-width: 48em) {
+	:root {
+		--scene-footer-clearance: 6rem; /* footer su una riga */
+	}
+}
+
+/* Modalità a contrasto forzato: niente illustrazioni dietro al testo */
+@media (forced-colors: active) {
+	html::before,
+	html::after,
+	body::before,
+	body::after {
+		display: none;
+	}
 }
 
 /* ==========================================================================
@@ -836,7 +1251,8 @@ footer {
 		border-bottom: none;
 	}
 
-	#menu a, #menu #currentLink span {
+	#menu a,
+	#menu #currentLink span {
 		padding: 0.55em 0.9em;
 		border-radius: var(--radius-sm);
 		white-space: nowrap;
@@ -845,390 +1261,35 @@ footer {
 	}
 
 	#menu a {
-		background-color: rgba(252, 247, 248, 0.12);
-		border-color: rgba(252, 247, 248, 0.25);
+		border-color: var(--menu-link-border);
 	}
 
 	#menu a:hover {
-		background-color: var(--color-steelblue-dark);
-		border-color: var(--color-snow);
+		border-color: var(--menu-link-hover-border);
 	}
 
 	#menu #currentLink span {
-		background-color: var(--color-skyblue);
-		color: var(--color-ink);
-		border-color: var(--color-snow);
+		border-color: var(--menu-current-border);
+	}
+
+	#menu .btn-login {
+		border-color: var(--menu-login-border);
+	}
+
+	#menu .btn-login:hover {
+		border-color: var(--menu-login-hover-border);
+	}
+
+	/* Qui l'elenco non taglia più nulla: anello di focus esterno come di consueto */
+	#menu-lista a:focus-visible {
+		outline-offset: 2px;
 	}
 
 	#menu .nav-auth {
 		margin-left: 0.5em;
 	}
 
-	#menu .btn-login {
-		background-color: var(--color-mint);
-		color: var(--color-ink);
-		border-color: var(--color-snow);
-	}
-
-	#menu .btn-login:hover {
-		background-color: var(--color-snow);
-		color: var(--color-crimson);
-	}
-
 	.subbar-container {
 		padding: 0.5em 2em;
 	}
-}
-
-/* ==========================================================================
-   PALETTE MiVAGO - adattamenti di contrasto
-   Shadow black #101014 | Slate gray #3D3D47
-   Light gray-blue #D0D1DB | Warm gray #E6E6E6
-   ========================================================================== */
-
-/* Header e footer: superfici scure con testo chiaro */
-#header-wrapper,
-footer {
-	background-color: var(--color-snow);
-	color: var(--color-skyblue);
-	border-color: var(--color-steelblue);
-}
-
-#brand #logo,
-#logo-title,
-#menu a,
-#menu #currentLink span {
-	color: var(--color-skyblue);
-}
-
-#slogan-ven {
-	color: var(--color-skyblue);
-}
-
-/* Pulsante menu e navigazione */
-#bottoneMenu {
-	background-color: var(--color-steelblue);
-	color: var(--color-skyblue);
-	border-color: var(--color-steelblue);
-}
-
-#menu-lista {
-	background-color: var(--color-steelblue);
-	border-color: var(--color-skyblue);
-}
-
-#menu a:hover,
-#menu a:focus {
-	background-color: var(--color-steelblue);
-	color: var(--color-skyblue);
-}
-
-#menu #currentLink span {
-	background-color: var(--color-skyblue);
-	color: var(--color-snow);
-}
-
-#menu .btn-login {
-	background-color: var(--color-skyblue);
-	color: var(--color-snow);
-}
-
-#menu .btn-login:hover {
-	background-color: var(--color-mint);
-	color: var(--color-snow);
-}
-
-/* La breadcrumb resta chiara per distinguersi dalla testata */
-#barraPercorso {
-	background-color: var(--color-skyblue);
-	color: var(--color-snow);
-}
-
-#breadcrumb a {
-	color: var(--color-snow);
-}
-
-#slogan {
-	color: var(--color-snow);
-}
-
-/* Contenuti e card: superfici Warm gray con testo Shadow black */
-#hero-intro,
-.trip-card,
-.profile-card,
-blockquote {
-	background-color: var(--color-mint);
-	color: var(--color-snow);
-	border-color: var(--color-steelblue);
-}
-
-#hero-intro {
-	border-left-color: var(--color-steelblue);
-}
-
-#hero-intro h1,
-.spec-item dd,
-.trip-destination,
-.profile-card h3,
-blockquote cite {
-	color: var(--color-snow);
-}
-
-.section-header h2,
-.section-header p {
-	color: var(--color-skyblue);
-}
-
-#hero-intro p,
-.trip-card h3 a,
-.profile-card p,
-blockquote p,
-.spec-item dt,
-.section-header p {
-	color: var(--color-ink);
-}
-
-.trip-card h3 a:visited,
-.trip-link:visited {
-	color: var(--color-steelblue);
-}
-
-/* Elementi secondari e specifiche: pannelli Slate gray */
-.trip-specs {
-	background-color: var(--color-steelblue);
-	border-color: var(--color-skyblue);
-}
-
-.trip-specs .spec-item dt,
-.trip-specs .spec-item dd {
-	color: var(--color-skyblue);
-}
-
-.trip-route {
-	background-color: var(--color-skyblue);
-	border-left-color: var(--color-steelblue);
-	color: var(--color-snow);
-}
-
-.trip-card-footer {
-	border-top-color: var(--color-steelblue);
-}
-
-.trip-meta {
-	color: var(--color-ink);
-}
-
-.trip-link {
-	color: var(--color-snow);
-}
-
-.category-jump a,
-.back-to-top {
-	background-color: var(--color-mint);
-	color: var(--color-snow);
-	border-color: var(--color-steelblue);
-}
-
-.category-jump a:hover,
-.back-to-top:hover {
-	background-color: var(--color-skyblue);
-	color: var(--color-snow);
-}
-
-.btn-primary {
-	background-color: var(--color-steelblue);
-	color: var(--color-skyblue);
-	border-color: var(--color-steelblue);
-}
-
-.btn-primary:hover {
-	background-color: var(--color-snow);
-	color: var(--color-skyblue);
-	border-color: var(--color-snow);
-}
-
-.btn-secondary {
-	background-color: var(--color-mint);
-	color: var(--color-snow);
-	border-color: var(--color-steelblue);
-}
-
-.btn-secondary:hover {
-	background-color: var(--color-skyblue);
-	color: var(--color-snow);
-	border-color: var(--color-steelblue);
-}
-
-/* Focus ben visibile su superfici chiare e scure */
-a:focus,
-button:focus,
-input:focus,
-select:focus,
-textarea:focus {
-	outline-color: var(--color-skyblue);
-}
-
-#header-wrapper a:focus,
-footer a:focus {
-	outline-color: var(--color-mint);
-}
-
-.skip-links a {
-	background-color: var(--color-skyblue);
-	color: var(--color-snow);
-	border-color: var(--color-skyblue);
-}
-
-
-/* ==========================================================================
-   ACCENTI CALDI - Arancio MiVAGO
-   Usato con moderazione per CTA, elementi attivi e dettagli da evidenziare.
-   ========================================================================== */
-:root {
-	--color-accent: #EA481F;
-	--color-accent-ink: #101014;
-}
-
-/* Elementi di identità e orientamento */
-#header-wrapper,
-footer {
-	border-color: var(--color-accent);
-}
-
-#slogan-ven {
-	color: var(--color-accent);
-}
-
-.skip-links a {
-	background-color: var(--color-accent);
-	color: var(--color-accent-ink);
-	border-color: var(--color-accent);
-}
-
-.skip-links a:focus,
-#header-wrapper a:focus,
-footer a:focus,
-#menu-toggle:focus + #bottoneMenu {
-	outline-color: var(--color-accent);
-}
-
-#barraPercorso a:focus {
-	outline-color: var(--color-accent);
-}
-
-/* Navigazione: evidenzia la pagina attiva e l'accesso */
-#menu #currentLink span,
-#menu .btn-login {
-	background-color: var(--color-accent);
-	color: var(--color-accent-ink);
-	border-color: var(--color-accent);
-}
-
-#menu #currentLink span {
-	font-weight: 800;
-}
-
-#menu .btn-login:hover,
-#menu #currentLink span:hover {
-	background-color: var(--color-mint);
-	color: var(--color-ink);
-}
-
-@media screen and (min-width: 60em) {
-	#menu #currentLink span {
-		background-color: var(--color-accent);
-		color: var(--color-accent-ink);
-		border-color: var(--color-accent);
-	}
-
-	#menu .btn-login {
-		background-color: var(--color-accent);
-		color: var(--color-accent-ink);
-		border-color: var(--color-accent);
-	}
-
-	#menu .btn-login:hover {
-		background-color: var(--color-mint);
-		color: var(--color-ink);
-	}
-}
-
-/* Hero e call to action principali */
-#hero-intro {
-	border-left-color: var(--color-accent);
-}
-
-#hero-intro h1,
-.section-header h2 {
-	color: var(--color-accent);
-}
-
-.btn-primary {
-	background-color: var(--color-accent);
-	color: var(--color-accent-ink);
-	border-color: var(--color-accent);
-}
-
-.btn-primary:hover {
-	background-color: var(--color-mint);
-	color: var(--color-ink);
-	border-color: var(--color-accent);
-}
-
-.btn-secondary {
-	border-color: var(--color-accent);
-}
-
-.btn-secondary:hover,
-.category-jump a:hover {
-	background-color: var(--color-accent);
-	color: var(--color-accent-ink);
-	border-color: var(--color-accent);
-}
-
-.category-jump {
-	border-top-color: var(--color-accent);
-}
-
-/* Card: piccoli richiami arancioni per dati e azioni */
-.trip-card-top {
-	border-top: 3px solid var(--color-accent);
-	padding-top: 0.55em;
-}
-
-.trip-destination,
-.spec-item dd {
-	color: var(--color-accent);
-}
-
-.trip-card-footer {
-	border-top-color: var(--color-accent);
-}
-
-.trip-link:hover,
-.trip-card h3 a:hover {
-	color: var(--color-accent);
-}
-
-/* Profili, citazioni e comandi secondari */
-.profile-card h3 {
-	color: var(--color-accent);
-}
-
-blockquote {
-	border-left-color: var(--color-accent);
-}
-
-blockquote cite {
-	color: var(--color-accent);
-}
-
-.back-to-top {
-	border-color: var(--color-accent);
-}
-
-.back-to-top:hover {
-	background-color: var(--color-accent);
-	color: var(--color-accent-ink);
-	border-color: var(--color-accent);
 }
