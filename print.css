@@ -1,7 +1,7 @@
 /* ==========================================================================
    MiVAGO - Foglio di Stile per la Stampa (print.css)
    Nero su bianco e senza sfondi: massima leggibilità e risparmio di toner.
-   (Per lo schermo si evita il nero puro #000000, vedi style.css.)
+   (Per lo schermo si evita il nero puro #000000, vedi mobile.css.)
    ========================================================================== */
 
 @page {
@@ -23,7 +23,7 @@
 	}
 
 	/* Elementi inutili su carta. .sr-only va nascosta qui perché la sua
-	   definizione sta in style.css, che è caricato solo per lo schermo. */
+	   definizione sta in mobile.css, che è caricato solo per lo schermo. */
 	#menu, .skip-links, footer img, .hero-actions, .category-jump, .back-to-top-wrapper, .trip-link, .sr-only {
 		display: none !important;
 	}

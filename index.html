@@ -1,10 +1,14 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <title>MiVago - Itinerari di viaggio condivisi dai viaggiatori</title>
+    <title>Itinerari di viaggio verificati, tappa per tappa | MiVago</title>
 
-    <meta name="description" content="MiVago è la piattaforma per condividere e consultare itinerari di viaggio divisi in tappe, con budget, voti agli alloggi e consigli pratici verificati." />
+    <meta name="description"
+        content="MiVago è la community dei diari di viaggio: itinerari divisi in tappe, con costi in euro, voti agli alloggi e consigli pratici controllati dalla redazione." />
+    <meta name="keywords"
+        content="itinerari di viaggio, diari di viaggio, viaggi verificati, itinerari fai da te, viaggi low budget, condividere itinerario" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
@@ -12,6 +16,7 @@
 
     <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
 </head>
+
 <body>
 
     <!-- Aiuto alla navigazione per Screen Reader e Tastiera -->
@@ -26,10 +31,10 @@
                 <!-- In home il logo NON è un link (niente link circolari).
                      Nelle altre pagine: <a href="index.html" id="logo"> ... </a> -->
                 <div id="logo">
-                    <img src="materiale/images/logo.png" alt="">
+                    <img src="materiale/images/logo.png" alt="" />
                     <div id="logo-text">
                         <span id="logo-title">MiVago</span>
-                        <span id="slogan-ven" lang="vec">&ldquo;Ti vien? Mi vago&rdquo;</span>
+                        <span id="slogan-ven" lang="vec">“Ti vien? Mi vago”</span>
                     </div>
                 </div>
             </div>
@@ -38,7 +43,7 @@
                 <input type="checkbox" id="menu-toggle" class="sr-only" />
                 <label for="menu-toggle" id="bottoneMenu">Menu</label>
                 <ul id="menu-lista">
-                    <li id="currentLink"><span aria-current="page">Home</span></li>
+                    <li id="currentLink"><span lang="en" aria-current="page">Home</span></li>
                     <li><a href="itinerari.php">Esplora Itinerari</a></li>
                     <li><a href="nuovoViaggio.php">Condividi Viaggio</a></li>
                     <li><a href="areaPersonale.php">I Miei Viaggi</a></li>
@@ -53,11 +58,11 @@
                 <nav id="breadcrumb" aria-label="Percorso di navigazione">
                     <p class="breadcrumb-label">Ti trovi in:</p>
                     <ol>
-                        <li><span aria-current="page">Home</span></li>
+                        <li><span lang="en" aria-current="page">Home</span></li>
                     </ol>
                 </nav>
                 <!-- Traduzione italiana dello slogan in veneto (accessibile a tutti) -->
-                <p id="slogan">Ti vieni? Io vado</p>
+                <p id="slogan">Tu vieni? Io vado</p>
             </div>
         </div>
     </header>
@@ -69,7 +74,9 @@
             <!-- Sezione Introduttiva -->
             <section id="hero-intro">
                 <h1>Itinerari di viaggio, raccontati tappa per tappa</h1>
-                <p>MiVago è la piattaforma <span lang="en">community-driven</span> dove i viaggiatori raccontano e consultano itinerari suddivisi in tappe geografiche, completi di budget dettagliato, valutazione degli alloggi e consigli pratici verificati dalla redazione.</p>
+                <p>MiVago è la <span lang="en">community</span> dei diari di viaggio. Qui trovi itinerari divisi in
+                    tappe. Ogni viaggio ha costi in euro, voti agli alloggi e consigli pratici. La redazione controlla i
+                    viaggi e assegna il distintivo Verificato.</p>
 
                 <div class="hero-actions">
                     <a href="itinerari.php" class="btn-primary">Esplora tutti gli itinerari</a>
@@ -92,18 +99,20 @@
             <!-- Sezione 1: Ultimi Itinerari della Community (in home solo itinerari Verificati) -->
             <section id="itinerari-evidenza" aria-labelledby="titolo-itinerari">
                 <div class="section-header">
-                    <h2 id="titolo-itinerari">Ultimi Itinerari della Community</h2>
-                    <p>Diari di viaggio organizzati per tappe, costi e stile di esplorazione. Il badge Verificato indica un itinerario revisionato dal team editoriale.</p>
+                    <h2 id="titolo-itinerari">Ultimi Itinerari della <span lang="en">Community</span></h2>
+                    <p>Diari di viaggio divisi in tappe, con costi e stile. Il distintivo Verificato indica un
+                        itinerario controllato dalla redazione.</p>
                 </div>
 
                 <div class="trips-grid">
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Asia &mdash; Giappone</span>
+                            <span class="trip-destination">Asia — Giappone</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=102">Giappone tra tradizione e futuro: da <span lang="ja-Latn">Tokyo</span> a <span lang="ja-Latn">Osaka</span></a></h3>
+                        <h3><a href="itinerari.php?id=102">Giappone tra tradizione e futuro: da <span
+                                    lang="ja-Latn">Tokyo</span> a <span lang="ja-Latn">Osaka</span></a></h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -111,8 +120,8 @@
                                 <dd>14 giorni</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>2400 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>2400&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -127,9 +136,11 @@
                         <div class="trip-route">
                             <p class="trip-route-title">Percorso</p>
                             <ol class="trip-stops">
-                                <li><span lang="ja-Latn">Tokyo</span> (giorni 1&ndash;5)</li>
-                                <li><span lang="ja-Latn">Kyoto</span> e <span lang="ja-Latn">Nara</span> (giorni 6&ndash;10)</li>
-                                <li><span lang="ja-Latn">Osaka</span> e <span lang="ja-Latn">Hiroshima</span> (giorni 11&ndash;14)</li>
+                                <li><span lang="ja-Latn">Tokyo</span> (giorni 1–5)</li>
+                                <li><span lang="ja-Latn">Kyoto</span> e <span lang="ja-Latn">Nara</span> (giorni 6–10)
+                                </li>
+                                <li><span lang="ja-Latn">Osaka</span> e <span lang="ja-Latn">Hiroshima</span> (giorni
+                                    11–14)</li>
                             </ol>
                         </div>
 
@@ -138,17 +149,20 @@
                                 <span class="trip-author">Di Alessandro A.</span>
                                 <time datetime="2026-11-02">02/11/2026</time>
                             </p>
-                            <a href="itinerari.php?id=102" class="trip-link">Leggi tappe<span class="sr-only"> di Giappone tra tradizione e futuro: da <span lang="ja-Latn">Tokyo</span> a <span lang="ja-Latn">Osaka</span></span></a>
+                            <a href="itinerari.php?id=102" class="trip-link">Leggi tappe<span class="sr-only"> di
+                                    Giappone tra tradizione e futuro: da <span lang="ja-Latn">Tokyo</span> a <span
+                                        lang="ja-Latn">Osaka</span></span></a>
                         </div>
                     </article>
 
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Europa &mdash; Francia</span>
+                            <span class="trip-destination">Europa — Francia</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=101"><span lang="en">Weekend</span> lungo a Parigi tra musei e quartieri storici</a></h3>
+                        <h3><a href="itinerari.php?id=101"><span lang="en">Weekend</span> lungo a Parigi tra musei e
+                                quartieri storici</a></h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -156,8 +170,8 @@
                                 <dd>4 giorni</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>580 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>580&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -184,17 +198,19 @@
                                 <span class="trip-author">Di Chiara B.</span>
                                 <time datetime="2026-10-28">28/10/2026</time>
                             </p>
-                            <a href="itinerari.php?id=101" class="trip-link">Leggi tappe<span class="sr-only"> di <span lang="en">Weekend</span> lungo a Parigi tra musei e quartieri storici</span></a>
+                            <a href="itinerari.php?id=101" class="trip-link">Leggi tappe<span class="sr-only"> di <span
+                                        lang="en">Weekend</span> lungo a Parigi tra musei e quartieri storici</span></a>
                         </div>
                     </article>
 
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Europa &mdash; Balcani</span>
+                            <span class="trip-destination">Europa — Balcani</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=99"><span lang="en">Interrail</span> nei Balcani: da Lubiana a Cattaro</a></h3>
+                        <h3><a href="itinerari.php?id=99"><span lang="en">Interrail</span> nei Balcani: da Lubiana a
+                                Cattaro</a></h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -202,8 +218,8 @@
                                 <dd>10 giorni</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>720 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>720&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -230,7 +246,8 @@
                                 <span class="trip-author">Di Luca M.</span>
                                 <time datetime="2026-10-15">15/10/2026</time>
                             </p>
-                            <a href="itinerari.php?id=99" class="trip-link">Leggi tappe<span class="sr-only"> di <span lang="en">Interrail</span> nei Balcani: da Lubiana a Cattaro</span></a>
+                            <a href="itinerari.php?id=99" class="trip-link">Leggi tappe<span class="sr-only"> di <span
+                                        lang="en">Interrail</span> nei Balcani: da Lubiana a Cattaro</span></a>
                         </div>
                     </article>
                 </div>
@@ -240,17 +257,18 @@
             <section id="viaggi-mare" aria-labelledby="titolo-mare">
                 <div class="section-header">
                     <h2 id="titolo-mare">Viaggi al mare</h2>
-                    <p>Itinerari costieri, isole e calette selezionate con consigli su spiagge e spostamenti.</p>
+                    <p>Itinerari di costa e isole, con consigli su spiagge e spostamenti.</p>
                 </div>
 
                 <div class="trips-grid">
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Europa &mdash; Italia</span>
+                            <span class="trip-destination">Europa — Italia</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=105">Golfo di Orosei e Sardegna orientale: da Olbia a Cala Gonone</a></h3>
+                        <h3><a href="itinerari.php?id=105">Golfo di Orosei e Sardegna orientale: da Olbia a Cala
+                                Gonone</a></h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -258,8 +276,8 @@
                                 <dd>6 giorni</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>690 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>690&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -285,7 +303,8 @@
                                 <span class="trip-author">Di Elena R.</span>
                                 <time datetime="2026-09-14">14/09/2026</time>
                             </p>
-                            <a href="itinerari.php?id=105" class="trip-link">Leggi tappe<span class="sr-only"> di Golfo di Orosei e Sardegna orientale: da Olbia a Cala Gonone</span></a>
+                            <a href="itinerari.php?id=105" class="trip-link">Leggi tappe<span class="sr-only"> di Golfo
+                                    di Orosei e Sardegna orientale: da Olbia a Cala Gonone</span></a>
                         </div>
                     </article>
                 </div>
@@ -295,17 +314,18 @@
             <section id="viaggi-cultura" aria-labelledby="titolo-cultura">
                 <div class="section-header">
                     <h2 id="titolo-cultura">Viaggi culturali</h2>
-                    <p>Citt&agrave; d'arte, siti archeologici e percorsi storici con orari e prenotazioni consigliate.</p>
+                    <p>Città d'arte, siti archeologici e percorsi storici. Trovi orari e prenotazioni consigliate.</p>
                 </div>
 
                 <div class="trips-grid">
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Europa &mdash; Italia</span>
+                            <span class="trip-destination">Europa — Italia</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=108">Firenze e i borghi del Chianti tra musei e Rinascimento</a></h3>
+                        <h3><a href="itinerari.php?id=108">Firenze e i borghi del Chianti tra musei e Rinascimento</a>
+                        </h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -313,8 +333,8 @@
                                 <dd>4 giorni</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>480 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>480&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -340,7 +360,8 @@
                                 <span class="trip-author">Di Matteo V.</span>
                                 <time datetime="2026-10-04">04/10/2026</time>
                             </p>
-                            <a href="itinerari.php?id=108" class="trip-link">Leggi tappe<span class="sr-only"> di Firenze e i borghi del Chianti tra musei e Rinascimento</span></a>
+                            <a href="itinerari.php?id=108" class="trip-link">Leggi tappe<span class="sr-only"> di
+                                    Firenze e i borghi del Chianti tra musei e Rinascimento</span></a>
                         </div>
                     </article>
                 </div>
@@ -350,17 +371,18 @@
             <section id="esperienze-coppia" aria-labelledby="titolo-coppia">
                 <div class="section-header">
                     <h2 id="titolo-coppia">Esperienze di coppia</h2>
-                    <p>Fughe di fine settimana, borghi panoramici e itinerari rilassanti pensati per due.</p>
+                    <p>Fughe di fine settimana, borghi con vista e itinerari di relax per due.</p>
                 </div>
 
                 <div class="trips-grid">
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Europa &mdash; Italia</span>
+                            <span class="trip-destination">Europa — Italia</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=112">Tramonti sulla Costiera Amalfitana: da Positano a Ravello</a></h3>
+                        <h3><a href="itinerari.php?id=112">Tramonti sulla Costiera Amalfitana: da Positano a Ravello</a>
+                        </h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -368,8 +390,8 @@
                                 <dd>3 giorni</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>520 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>520&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -395,7 +417,8 @@
                                 <span class="trip-author">Di Giulia P.</span>
                                 <time datetime="2026-09-27">27/09/2026</time>
                             </p>
-                            <a href="itinerari.php?id=112" class="trip-link">Leggi tappe<span class="sr-only"> di Tramonti sulla Costiera Amalfitana: da Positano a Ravello</span></a>
+                            <a href="itinerari.php?id=112" class="trip-link">Leggi tappe<span class="sr-only"> di
+                                    Tramonti sulla Costiera Amalfitana: da Positano a Ravello</span></a>
                         </div>
                     </article>
                 </div>
@@ -405,17 +428,18 @@
             <section id="sotto-50-euro" aria-labelledby="titolo-economici">
                 <div class="section-header">
                     <h2 id="titolo-economici">Sotto i 50 euro</h2>
-                    <p>Gite in giornata e micro-avventure a basso costo raggiungibili in treno o autobus.</p>
+                    <p>Gite in giornata e micro-avventure a basso costo. Si raggiungono in treno o in autobus.</p>
                 </div>
 
                 <div class="trips-grid">
                     <article class="trip-card">
                         <div class="trip-card-top">
-                            <span class="trip-destination">Europa &mdash; Italia</span>
+                            <span class="trip-destination">Europa — Italia</span>
                             <span class="badge-verificato">Verificato</span>
                         </div>
 
-                        <h3><a href="itinerari.php?id=115">Gita tra i Colli Euganei: da Monselice ad Arqu&agrave; Petrarca</a></h3>
+                        <h3><a href="itinerari.php?id=115">Gita tra i Colli Euganei: da Monselice ad Arquà Petrarca</a>
+                        </h3>
 
                         <dl class="trip-specs">
                             <div class="spec-item">
@@ -423,8 +447,8 @@
                                 <dd>1 giorno</dd>
                             </div>
                             <div class="spec-item">
-                                <dt>Budget a persona</dt>
-                                <dd>35 &euro;</dd>
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>35&#160;€</dd>
                             </div>
                             <div class="spec-item">
                                 <dt>Stile</dt>
@@ -441,7 +465,7 @@
                             <ol class="trip-stops">
                                 <li>Rocca di Monselice</li>
                                 <li>Sentiero del Monte Ricco</li>
-                                <li>Borgo di Arqu&agrave; Petrarca</li>
+                                <li>Borgo di Arquà Petrarca</li>
                             </ol>
                         </div>
 
@@ -450,7 +474,8 @@
                                 <span class="trip-author">Di Davide S.</span>
                                 <time datetime="2026-10-19">19/10/2026</time>
                             </p>
-                            <a href="itinerari.php?id=115" class="trip-link">Leggi tappe<span class="sr-only"> di Gita tra i Colli Euganei: da Monselice ad Arqu&agrave; Petrarca</span></a>
+                            <a href="itinerari.php?id=115" class="trip-link">Leggi tappe<span class="sr-only"> di Gita
+                                    tra i Colli Euganei: da Monselice ad Arquà Petrarca</span></a>
                         </div>
                     </article>
                 </div>
@@ -466,14 +491,17 @@
 
     <footer>
         <div class="footer-content">
-            <img class="imgValidCode" src="materiale/images/valid-html5.png" alt="HTML5 Valido e conforme XML" width="88" height="31" />
+            <img class="imgValidCode" src="materiale/images/valid-html5.png" alt="HTML5 valido e conforme a XML."
+                width="88" height="31" />
             <div class="footer-text">
-                <p>Laboratorio di Tecnologie Web 2026 &mdash; Universit&agrave; degli Studi di Padova</p>
-                <p>Progetto MiVago &mdash; Tutti i diritti riservati.</p>
+                <p>Laboratorio di Tecnologie <span lang="en">Web</span> 2026 — Università degli Studi di Padova</p>
+                <p>Progetto MiVago — Tutti i diritti riservati.</p>
             </div>
-            <img class="imgValidCode" src="materiale/images/vcss-blue.png" alt="CSS Valido secondo specifiche W3C" width="88" height="31" />
+            <img class="imgValidCode" src="materiale/images/vcss-blue.png" alt="CSS valido secondo le specifiche W3C."
+                width="88" height="31" />
         </div>
     </footer>
 
 </body>
+
 </html>

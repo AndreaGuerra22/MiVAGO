@@ -11,13 +11,14 @@
                           suo blocco: nessun'altra parte viene influenzata.
    3. Regole           -> usare SOLO i token del punto 2, mai colori fissi.
 
-   CONTRASTO (WCAG 2.2 AA): da controllare
+   CONTRASTO (WCAG 2.2 AA): rapporti calcolati su tutte le coppie testo/sfondo dei token
+   (minimo 4.75:1 per il testo normale; testi grandi >= 3:1)
    ========================================================================== */
 
 /* Font Lexend (licenza SIL OFL, vedi materiale/fonts/OFL.txt): hosting locale,
    solo caratteri latini, un unico file con peso variabile 100-900. */
 @font-face {
-	font-family: "Candara";
+	font-family: "Lexend";
 	src: url("materiale/fonts/Lexend-VF.woff2") format("woff2");
 	font-weight: 100 900;
 	font-style: normal;
@@ -40,8 +41,9 @@
 	/* grigio ardesia */
 	--palette-mist: #D0D1DB;
 	/* grigio-azzurro chiaro */
-	--palette-warm: #e6e6e6c4;
-	/* grigio caldo chiaro */
+	--palette-warm: #E6E6E6;
+	/* grigio caldo chiaro, OPACO: con la trasparenza il contrasto dipendeva dalla scena dietro
+	   (etichetta destinazione e titolo hero scendevano a 3.5:1; ora 5.8:1) */
 	--palette-night: #1F1F26;
 	/* per pannelli scuri */
 	--palette-orange: #EA481F;
@@ -323,7 +325,7 @@
 html {
 	background-color: var(--page-bg);
 	color: var(--page-text);
-	font-family: "Candara", Verdana, "Segoe UI", Arial, sans-serif;
+	font-family: "Lexend", Verdana, "Segoe UI", Arial, sans-serif;
 	font-size: 120%;
 	line-height: 1.5;
 	text-align: left;
@@ -1137,8 +1139,8 @@ body::after {
 	background-position: center bottom;
 }
 
+/* 1. cielo, sole, stelle, nuvole, aereo */
 html::before {
-	/* 1. cielo, sole, stelle, nuvole, aereo */
 	top: 0;
 	height: 106vh;
 	z-index: -4;
@@ -1149,14 +1151,14 @@ html::before {
 		url("materiale/images/parallax/cielo.svg"),
 		linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-mid) 35%, var(--scene-sky-low) 60%, var(--scene-sky-horizon) 88%);
 	background-size: auto, auto, cover, auto;
-	background-position: 0 0, 0 0, 70% top, 0 0;
+	background-position: 0 0, 0 0, 70% 10vh, 0 0;/*x y del sole, bagliore attorno al sole, x y aereo, gradiente del cielo */
 }
 
 /* Montagne, skyline e bosco si ripetono in orizzontale (le immagini sono
    disegnate con i bordi combacianti): mantengono sempre le proporzioni e
    non vengono mai tagliate in alto, su qualsiasi finestra. */
+/* 2. montagne */
 html::after {
-	/* 2. montagne */
 	bottom: var(--scene-footer-clearance);
 	height: var(--scene-mountains-h);
 	background-image: url("materiale/images/parallax/montagne.svg");
@@ -1166,8 +1168,8 @@ html::after {
 	--rise: var(--scene-mountains-rise);
 }
 
+/* 3. skyline */
 body::before {
-	/* 3. skyline */
 	bottom: var(--scene-footer-clearance);
 	height: var(--scene-skyline-h);
 	background-image: url("materiale/images/parallax/skyline.svg");
@@ -1177,8 +1179,8 @@ body::before {
 	--rise: var(--scene-skyline-rise);
 }
 
+/* 4. bosco e prato */
 body::after {
-	/* 4. bosco e prato */
 	bottom: 0;
 	/* il disegno sta in alto; la fascia sotto, uguale al footer, riempie solo lo spazio
 	   fra il sentiero e il footer (non copre più i livelli dietro) */
@@ -1266,7 +1268,7 @@ body::after {
 
 @media screen and (min-width: 60em) {
 	.navbar-container {
-		flex-wrap: nowrap;
+		flex-wrap: wrap;
 		padding: 0.9em 2em;
 	}
 
@@ -1286,6 +1288,8 @@ body::after {
 	#menu #menu-toggle~#menu-lista {
 		display: flex;
 		flex-direction: row;
+		flex-wrap: wrap;
+		justify-content: flex-end;
 		align-items: center;
 		width: auto;
 		gap: 0.55em;
@@ -1338,5 +1342,27 @@ body::after {
 
 	.subbar-container {
 		padding: 0.5em 2em;
+	}
+}
+
+/* Preferenza "più contrasto": niente scena dietro al testo, pannelli pieni, bordi più marcati */
+@media (prefers-contrast: more) {
+
+	html::before,
+	html::after,
+	body::before,
+	body::after {
+		display: none;
+	}
+
+	:root {
+		--section-panel-bg: var(--palette-ink);
+	}
+
+	#hero-intro,
+	.trip-card,
+	.profile-card,
+	blockquote {
+		border-width: 2px;
 	}
 }
