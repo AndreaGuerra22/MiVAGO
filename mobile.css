@@ -1246,6 +1246,48 @@ body::after {
 }
 
 /* ==========================================================================
+   ANIMAZIONI DEI CONTENUTI
+   Solo CSS, nessuna libreria. Si animano soltanto opacity e transform, che
+   non spostano il layout. Tutto sta dentro "no-preference": con "riduci
+   movimento" la pagina è statica. fill-mode "backwards": prima dell'inizio
+   vale lo stato di partenza, a fine animazione l'elemento torna al suo stato
+   normale, quindi il contenuto resta sempre visibile e senza transform residui.
+   ========================================================================== */
+@keyframes fade-in-up {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	/* Ingresso unico all'apertura della pagina (0,6 s, una sola volta, nessun loop).
+	   Vale per tutti i browser: l'hero è già in vista al caricamento. */
+	#hero-intro {
+		animation: fade-in-up 0.6s ease-out backwards;
+	}
+
+	/* Miglioramento progressivo: intestazioni di sezione e card compaiono mentre
+	   entrano nella finestra durante lo scorrimento. Dove non è supportato
+	   (animation-timeline) restano ferme e visibili. */
+	@supports (animation-timeline: view()) {
+
+		.section-header,
+		.trip-card {
+			animation: fade-in-up linear backwards;
+			animation-timeline: view();
+			animation-range: entry 0% entry 50%;
+		}
+	}
+}
+
+/* ==========================================================================
    RESPONSIVE / TABLET & DESKTOP
    (breakpoint in em: seguono la dimensione del testo scelta dall'utente)
    ========================================================================== */
