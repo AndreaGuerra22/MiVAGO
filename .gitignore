@@ -1,0 +1,9 @@
+# Credenziali del database: diverse in ogni ambiente (Docker locale, server tecweb).
+# Nel repository c'è solo config/credenziali.example.php da copiare.
+config/credenziali.php
+
+# File di sistema ed editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
