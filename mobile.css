@@ -325,7 +325,7 @@
 html {
 	background-color: var(--page-bg);
 	color: var(--page-text);
-	font-family: "Lexend", Verdana, "Segoe UI", Arial, sans-serif;
+	font-family: "Candara", Verdana, "Segoe UI", Arial, sans-serif;
 	font-size: 120%;
 	line-height: 1.5;
 	text-align: left;
