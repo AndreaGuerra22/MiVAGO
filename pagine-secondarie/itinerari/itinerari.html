@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Cerca itinerari per prezzo, stile e destinazione | MiVago</title>
+
+    <meta name="description"
+        content="Sfoglia i diari di viaggio di MiVago e filtrali per budget, tipologia, continente e stato di verifica. Ogni itinerario è diviso in tappe, con costi in euro." />
+    <meta name="keywords"
+        content="itinerari di viaggio, itinerari verificati, viaggi low budget, viaggi zaino in spalla, itinerari per continente" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="canonical" href="itinerari.php" />
+    <link rel="stylesheet" type="text/css" href="../../mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="itinerari.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="../../print.css" media="print" />
+
+    <link rel="icon" type="image/png" href="../../materiale/images/mivago-icon.png" />
+    <script type="text/javascript" src="filtri.js" defer="defer"></script>
+    <script type="text/javascript" src="percorso.js" defer="defer"></script>
+</head>
+
+<body>
+
+    <!-- Aiuto alla navigazione per Screen Reader e Tastiera -->
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+{{HEADER}}
+
+    <!-- Contenitore Layout Principale -->
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+
+            <!-- Sezione Introduttiva -->
+            <section id="hero-intro">
+                <h1>Tutti gli itinerari, raccontati tappa per tappa</h1>
+                <p>Qui trovi tutti i diari di viaggio e puoi filtrarli in base ai tuoi gusti.
+                    Il distintivo Verificato indica che la redazione ha controllato l’itinerario.
+                    Non verificato significa che il controllo manca: valuta con prudenza prima di pagare qualcosa.</p>
+
+                <div class="hero-actions">
+                    <a href="../../index.html" class="btn-primary">Torna alla <span lang="en">home</span></a>
+                    <a href="login.php" class="btn-secondary">Accedi per pubblicare il tuo diario</a>
+                </div>
+            </section>
+
+            <section id="filtri" aria-labelledby="titolo-filtri">
+                <h2 id="titolo-filtri">Filtra gli itinerari</h2>
+                <form id="form-filtri" action="itinerari.php" method="get">
+                    <div class="filter-field">
+                        <label for="budget">Budget a persona</label>
+                        <select id="budget" name="budget">
+                                <option value="">Tutti</option>
+                                <option value="0-500">Fino a 500 €</option>
+                                <option value="501-1000">Da 501 a 1000 €</option>
+                                <option value="1001-2000">Da 1001 a 2000 €</option>
+                                <option value="2001-999999">Oltre 2000 €</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="durata">Durata</label>
+                        <select id="durata" name="durata">
+                                <option value="">Tutte</option>
+                                <option value="1-3">Da 1 a 3 giorni</option>
+                                <option value="4-7">Da 4 a 7 giorni</option>
+                                <option value="8-14">Da 8 a 14 giorni</option>
+                                <option value="15-999">15 giorni o più</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="tipo">Tipologia di viaggio</label>
+                        <select id="tipo" name="tipo">
+                                <option value="">Tutte</option>
+                                <option value="avventura">Avventura</option>
+                                <option value="relax">Relax</option>
+                                <option value="culturale">Culturale</option>
+                                <option value="gastronomico">Gastronomico</option>
+                                <option value="romantico">Romantico</option>
+                                <option value="road-trip">Road Trip</option>
+                                <option value="famiglia">Famiglia</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="continente">Continente</label>
+                        <select id="continente" name="continente">
+                                <option value="">Tutti</option>
+                                <option value="africa">Africa</option>
+                                <option value="america-del-nord">America del Nord</option>
+                                <option value="america-del-sud">America del Sud</option>
+                                <option value="asia">Asia</option>
+                                <option value="europa">Europa</option>
+                                <option value="oceania">Oceania</option>
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="paese">Destinazione</label>
+                        <!-- Le voci di esempio verranno generate da PHP leggendo la tabella paese -->
+                        <select id="paese" name="paese">
+                                <option value="">Tutte</option>
+                                <optgroup label="Africa" data-continente="africa">
+                                    <option value="marocco">Marocco</option>
+                                </optgroup>
+                                <optgroup label="Asia" data-continente="asia">
+                                    <option value="giappone">Giappone</option>
+                                </optgroup>
+                                <optgroup label="Europa" data-continente="europa">
+                                    <option value="balcani">Balcani</option>
+                                    <option value="francia">Francia</option>
+                                    <option value="italia">Italia</option>
+                                </optgroup>
+                        </select>
+                    </div>
+                    <div class="filter-check">
+                        <label for="verificati"><input type="checkbox" id="verificati" name="verificati" value="1" /> Solo verificati</label>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-primary">Applica filtri</button>
+                        <button type="reset" class="btn-secondary">Azzera filtri</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="risultati" aria-labelledby="titolo-risultati">
+                <div class="section-header">
+                    <h2 id="titolo-risultati">Itinerari</h2>
+                    <p id="conteggio" role="status">8 itinerari trovati</p>
+                </div>
+                <div class="trips-grid">
+                    <article class="trip-card" data-prezzo="2400" data-tipo="culturale" data-durata="14" data-continente="asia" data-paese="giappone" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Asia — Giappone</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=102">Giappone tra tradizione e futuro: da <span
+                                    lang="ja-Latn">Tokyo</span> a <span lang="ja-Latn">Osaka</span></a></h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>14 giorni</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>2400&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Culturale</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>3 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li><span lang="ja-Latn">Tokyo</span> (giorni 1–5)</li>
+                                <li><span lang="ja-Latn">Kyoto</span> e <span lang="ja-Latn">Nara</span> (giorni 6–10)
+                                </li>
+                                <li><span lang="ja-Latn">Osaka</span> e <span lang="ja-Latn">Hiroshima</span> (giorni
+                                    11–14)</li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Alessandro A.</span>
+                                <time datetime="2026-11-02">02/11/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=102" class="trip-link">Leggi tappe<span class="sr-only"> di
+                                    Giappone tra tradizione e futuro: da <span lang="ja-Latn">Tokyo</span> a <span
+                                        lang="ja-Latn">Osaka</span></span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="580" data-tipo="culturale" data-durata="4" data-continente="europa" data-paese="francia" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Europa — Francia</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=101"><span lang="en">Weekend</span> lungo a Parigi tra musei e
+                                quartieri storici</a></h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>4 giorni</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>580&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Culturale</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>4 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li><span lang="fr">Le Marais</span></li>
+                                <li><span lang="fr">Louvre</span> e <span lang="fr">Tuileries</span></li>
+                                <li><span lang="fr">Montmartre</span></li>
+                                <li><span lang="fr">Versailles</span></li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Chiara B.</span>
+                                <time datetime="2026-10-28">28/10/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=101" class="trip-link">Leggi tappe<span class="sr-only"> di <span
+                                        lang="en">Weekend</span> lungo a Parigi tra musei e quartieri storici</span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="720" data-tipo="avventura" data-durata="10" data-continente="europa" data-paese="balcani" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Europa — Balcani</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=99"><span lang="en">Interrail</span> nei Balcani: da Lubiana a
+                                Cattaro</a></h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>10 giorni</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>720&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Avventura</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>4 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li>Lubiana</li>
+                                <li>Zagabria</li>
+                                <li>Mostar e Sarajevo</li>
+                                <li>Bocche di Cattaro</li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Luca M.</span>
+                                <time datetime="2026-10-15">15/10/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=99" class="trip-link">Leggi tappe<span class="sr-only"> di <span
+                                        lang="en">Interrail</span> nei Balcani: da Lubiana a Cattaro</span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="690" data-tipo="relax" data-durata="6" data-continente="europa" data-paese="italia" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Europa — Italia</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=105">Golfo di Orosei e Sardegna orientale: da Olbia a Cala
+                                Gonone</a></h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>6 giorni</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>690&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Relax</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>3 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li>Olbia e Tavolara</li>
+                                <li>San Teodoro</li>
+                                <li>Cala Gonone e Cala Luna</li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Elena R.</span>
+                                <time datetime="2026-09-14">14/09/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=105" class="trip-link">Leggi tappe<span class="sr-only"> di Golfo
+                                    di Orosei e Sardegna orientale: da Olbia a Cala Gonone</span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="480" data-tipo="culturale" data-durata="4" data-continente="europa" data-paese="italia" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Europa — Italia</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=108">Firenze e i borghi del Chianti tra musei e Rinascimento</a>
+                        </h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>4 giorni</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>480&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Culturale</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>3 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li>Centro storico e Uffizi</li>
+                                <li>Oltrarno e Palazzo Pitti</li>
+                                <li>Greve in Chianti</li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Matteo V.</span>
+                                <time datetime="2026-10-04">04/10/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=108" class="trip-link">Leggi tappe<span class="sr-only"> di
+                                    Firenze e i borghi del Chianti tra musei e Rinascimento</span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="520" data-tipo="romantico" data-durata="3" data-continente="europa" data-paese="italia" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Europa — Italia</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=112">Tramonti sulla Costiera Amalfitana: da Positano a Ravello</a>
+                        </h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>3 giorni</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>520&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Romantico</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>3 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li>Positano</li>
+                                <li>Amalfi e Atrani</li>
+                                <li>Villa Cimbrone a Ravello</li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Giulia P.</span>
+                                <time datetime="2026-09-27">27/09/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=112" class="trip-link">Leggi tappe<span class="sr-only"> di
+                                    Tramonti sulla Costiera Amalfitana: da Positano a Ravello</span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="35" data-tipo="avventura" data-durata="1" data-continente="europa" data-paese="italia" data-stato="verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Europa — Italia</span>
+                            <span class="badge-verificato">Verificato</span>
+                        </div>
+
+                        <h3><a href="itinerari.php?id=115">Gita tra i Colli Euganei: da Monselice ad Arquà Petrarca</a>
+                        </h3>
+
+                        <dl class="trip-specs">
+                            <div class="spec-item">
+                                <dt>Durata</dt>
+                                <dd>1 giorno</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt><span lang="en">Budget</span> a persona</dt>
+                                <dd>35&#160;€</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Tipologia</dt>
+                                <dd>Avventura</dd>
+                            </div>
+                            <div class="spec-item">
+                                <dt>Struttura</dt>
+                                <dd>3 tappe</dd>
+                            </div>
+                        </dl>
+
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li>Rocca di Monselice</li>
+                                <li>Sentiero del Monte Ricco</li>
+                                <li>Borgo di Arquà Petrarca</li>
+                            </ol>
+                        </div>
+
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Davide S.</span>
+                                <time datetime="2026-10-19">19/10/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=115" class="trip-link">Leggi tappe<span class="sr-only"> di Gita
+                                    tra i Colli Euganei: da Monselice ad Arquà Petrarca</span></a>
+                        </div>
+                    </article>
+                    <article class="trip-card" data-prezzo="540" data-tipo="avventura" data-durata="8" data-continente="africa" data-paese="marocco" data-stato="non-verificato">
+                        <div class="trip-card-top">
+                            <span class="trip-destination">Africa — Marocco</span>
+                            <span class="badge-attesa">Non verificato</span>
+                        </div>
+                        <h3><a href="itinerari.php?id=120">Marocco: dalle medine al deserto</a></h3>
+                        <dl class="trip-specs">
+                            <div class="spec-item"><dt>Durata</dt><dd>8 giorni</dd></div>
+                            <div class="spec-item"><dt><span lang="en">Budget</span> a persona</dt><dd>540&#160;€</dd></div>
+                            <div class="spec-item"><dt>Tipologia</dt><dd>Avventura</dd></div>
+                            <div class="spec-item"><dt>Struttura</dt><dd>3 tappe</dd></div>
+                        </dl>
+                        <div class="trip-route">
+                            <p class="trip-route-title">Percorso</p>
+                            <ol class="trip-stops">
+                                <li>Marrakech</li>
+                                <li>Ouarzazate</li>
+                                <li>Merzouga</li>
+                            </ol>
+                        </div>
+                        <div class="trip-card-footer">
+                            <p class="trip-meta">
+                                <span class="trip-author">Di Marco T.</span>
+                                <time datetime="2026-11-03">03/11/2026</time>
+                            </p>
+                            <a href="itinerari.php?id=120" class="trip-link">Leggi tappe<span class="sr-only"> di Marocco: dalle medine al deserto</span></a>
+                        </div>
+                    </article>
+                </div>
+                <p id="nessun-risultato" class="pannello" hidden="hidden">Nessun itinerario corrisponde ai filtri. Cambia o azzera i filtri.</p>
+            </section>
+
+            <dialog id="finestra-percorso" aria-labelledby="titolo-percorso">
+                <div class="finestra-testata">
+                    <h2 id="titolo-percorso">Percorso</h2>
+                    <button type="button" id="chiudi-percorso" class="btn-secondary">Chiudi</button>
+                </div>
+                <div id="corpo-percorso"></div>
+            </dialog>
+
+            <!-- Un template per viaggio: verrà generato da PHP. Qui c’è l’esempio con id 102 -->
+            <template id="percorso-102" data-titolo="Giappone tra tradizione e futuro: da Tokyo a Osaka">
+                            <dl class="riepilogo">
+                                <div><dt>Destinazione</dt><dd>Giappone</dd></div>
+                                <div><dt>Durata</dt><dd>14 giorni</dd></div>
+                                <div><dt><span lang="en">Budget</span> a persona</dt><dd>2400 €</dd></div>
+                                <div><dt>Tipologia</dt><dd>Culturale</dd></div>
+                            </dl>
+                            <h3>Partenza</h3>
+                            <ol class="percorso">
+                                <li class="tappa tappa-partenza">
+                                    <p class="tappa-tipo">Partenza</p>
+                                    <h4><span lang="ja-Latn">Tokyo</span></h4>
+                                    <p>Dal 01/04/2026 al 14/04/2026: 14 giorni.</p>
+                                </li>
+                            </ol>
+                            <h3>Giorno 1: <span lang="ja-Latn">Tokyo</span></h3>
+                            <ol class="percorso">
+                                <li class="tappa tappa-alloggio">
+                                    <p class="tappa-tipo">Alloggio</p>
+                                    <h4><span lang="ja-Latn">Sakura</span> Hostel <span lang="ja-Latn">Asakusa</span></h4>
+                                    <p>Ostello pulito vicino alla metropolitana.</p>
+                                    <p class="tappa-dati">Voto: 4 su 5. Costo: 45 €.</p>
+                                </li>
+                                <li class="tappa tappa-visita">
+                                    <p class="tappa-tipo">Visita, 2 ore</p>
+                                    <h4>Tempio <span lang="ja-Latn">Senso-ji</span></h4>
+                                    <p>Il tempio nel quartiere di Asakusa.</p>
+                                    <p class="tappa-dati">Voto: 5 su 5. Costo: 0 €.</p>
+                                    <p><strong>Consiglio pratico:</strong> arrivare prima delle 08:00 per evitare la folla.</p>
+                                </li>
+                                <li class="tappa tappa-cibo">
+                                    <p class="tappa-tipo">Ristorazione</p>
+                                    <h4>Locale di <span lang="ja-Latn">ramen</span></h4>
+                                    <p>Cena ad <span lang="ja-Latn">Asakusa</span>.</p>
+                                    <p class="tappa-dati">Voto: 4 su 5. Costo: 12 €.</p>
+                                </li>
+                            </ol>
+                            <h3>Giorno 6: <span lang="ja-Latn">Kyoto</span></h3>
+                            <ol class="percorso">
+                                <li class="tappa tappa-alloggio">
+                                    <p class="tappa-tipo">Alloggio</p>
+                                    <h4><span lang="ja-Latn">Ryokan Gion</span></h4>
+                                    <p>Alloggio tradizionale.</p>
+                                    <p class="tappa-dati">Voto: 5 su 5. Costo: 90 €.</p>
+                                </li>
+                                <li class="tappa tappa-visita">
+                                    <p class="tappa-tipo">Visita, 3 ore</p>
+                                    <h4><span lang="ja-Latn">Fushimi Inari</span></h4>
+                                    <p>Il santuario di Kyoto.</p>
+                                    <p class="tappa-dati">Voto: 5 su 5. Costo: 0 €.</p>
+                                    <p><strong>Consiglio pratico:</strong> prenotare in anticipo il posto lato monte Fuji sullo <span lang="ja-Latn">Shinkansen</span>.</p>
+                                </li>
+                            </ol>
+                            <h3>Giorno 11: <span lang="ja-Latn">Osaka</span></h3>
+                            <ol class="percorso">
+                                <li class="tappa tappa-alloggio">
+                                    <p class="tappa-tipo">Alloggio</p>
+                                    <h4><span lang="en">Business Hotel</span> <span lang="ja-Latn">Namba</span></h4>
+                                    <p>Alloggio in zona centrale.</p>
+                                    <p class="tappa-dati">Voto: 4 su 5. Costo: 60 €.</p>
+                                </li>
+                                <li class="tappa tappa-visita">
+                                    <p class="tappa-tipo">Visita, 9 ore</p>
+                                    <h4><span lang="ja-Latn">Hiroshima</span> e <span lang="ja-Latn">Miyajima</span></h4>
+                                    <p>Escursione in giornata.</p>
+                                    <p class="tappa-dati">Voto: 5 su 5. Costo: 40 €.</p>
+                                </li>
+                            </ol>
+                            <h3>Arrivo</h3>
+                            <ol class="percorso">
+                                <li class="tappa tappa-fine">
+                                    <p class="tappa-tipo">Fine del viaggio</p>
+                                    <h4><span lang="ja-Latn">Osaka</span></h4>
+                                    <p>Il percorso termina qui, il 14/04/2026.</p>
+                                </li>
+                            </ol>
+            </template>
+
+            <!-- Collegamento rapido di ritorno a inizio pagina -->
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+
+        </main>
+    </div>
+
+{{FOOTER}}
+
+</body>
+
+</html>
