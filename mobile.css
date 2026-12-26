@@ -1,14 +1,7 @@
-/* ==========================================================================
-   MiVAGO - CSS Mobile First & Responsive
-   Approccio mobile-first: gli stili base valgono per lo smartphone,
-   i media query in em aggiungono tablet e desktop.
-
-   ORGANIZZAZIONE
+/* ORGANIZZAZIONE
    1. Palette
-   2. Token componente -> ogni parte della pagina ha i SUOI colori
-                          (header, menu, breadcrumb, hero, card, footer).
-                          Per cambiare un solo componente si tocca solo il
-                          suo blocco: nessun'altra parte viene influenzata.
+   2. Token componente -> ogni parte della pagina ha i SUOI colori (header, menu, breadcrumb, hero, card, footer).
+                          Per cambiare un solo componente si tocca solo il suo blocco così nessun'altra parte viene influenzata.
    3. Regole           -> usare SOLO i token del punto 2, mai colori fissi.
 
    CONTRASTO (WCAG 2.2 AA): rapporti calcolati su tutte le coppie testo/sfondo dei token
@@ -51,6 +44,8 @@
 	--palette-orange-deep: #A32B0C;
 	/* rosso ruggine */
 	--palette-visited-dark: #B9BAC9;
+	--palette-visited-light: #1F2F7A;
+	/* blu scuro per link già visitati su sfondo chiaro */
 	/* grigio per link già visitati su sfondo scuro */
 
 	--palette-green-bg: #DCFCE7;
@@ -225,7 +220,7 @@
 
 	/* --- Card: titolo (link) --- */
 	--card-title-link: var(--palette-ink);
-	--card-title-visited: var(--palette-slate);
+	--card-title-visited: var(--palette-visited-light);
 	--card-title-hover: var(--palette-orange-deep);
 
 	/* --- Card: pannello specifiche (Durata, Budget...) --- */
@@ -244,7 +239,7 @@
 	--card-meta: var(--palette-slate);
 	--card-author: var(--palette-ink);
 	--card-cta: var(--palette-ink);
-	--card-cta-visited: var(--palette-slate);
+	--card-cta-visited: var(--palette-visited-light);
 	--card-cta-hover: var(--palette-orange-deep);
 
 	/* --- Badge di stato --- */
@@ -325,7 +320,7 @@
 html {
 	background-color: var(--page-bg);
 	color: var(--page-text);
-	font-family: "Candara", Verdana, "Segoe UI", Arial, sans-serif;
+	font-family: "Lexend", Verdana, "Segoe UI", Arial, sans-serif;
 	font-size: 120%;
 	line-height: 1.5;
 	text-align: left;
@@ -1151,7 +1146,8 @@ html::before {
 		url("materiale/images/parallax/cielo.svg"),
 		linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-mid) 35%, var(--scene-sky-low) 60%, var(--scene-sky-horizon) 88%);
 	background-size: auto, auto, cover, auto;
-	background-position: 0 0, 0 0, 70% 10vh, 0 0;/*x y del sole, bagliore attorno al sole, x y aereo, gradiente del cielo */
+	background-position: 0 0, 0 0, 70% 10vh, 0 0;
+	/*x y del sole, bagliore attorno al sole, x y aereo, gradiente del cielo */
 }
 
 /* Montagne, skyline e bosco si ripetono in orizzontale (le immagini sono
