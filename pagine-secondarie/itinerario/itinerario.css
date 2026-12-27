@@ -1,0 +1,81 @@
+/* Stili della sola pagina itinerario.html: va caricato dopo mobile.css,
+   da cui riprende palette, raggi e componenti comuni. */
+/* ==========================================================================
+   FILTRI ITINERARI (itinerario.html)
+   ========================================================================== */
+:root {
+	--filter-bg: var(--palette-warm);
+	--filter-text: var(--palette-ink);
+	--filter-border: var(--palette-slate);
+	--filter-field-bg: #FFFFFF;
+	--filter-focus: var(--palette-ink);
+}
+
+#filtri {
+	background-color: var(--filter-bg);
+	color: var(--filter-text);
+	border: 1px solid var(--filter-border);
+	border-radius: var(--radius-md);
+	padding: 1.5em;
+	--focus-color: var(--filter-focus);
+}
+
+#filtri h2 {
+	color: var(--filter-text);
+	font-size: 1.45em;
+	margin-bottom: 0.6em;
+}
+
+#form-filtri {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1em;
+	align-items: end;
+}
+
+.filter-field label {
+	display: block;
+	font-weight: 700;
+	margin-bottom: 0.25em;
+}
+
+.filter-field input,
+.filter-field select {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.4em 0.6em;
+	font: inherit;
+	color: var(--filter-text);
+	background-color: var(--filter-field-bg);
+	border: 2px solid var(--filter-border);
+	border-radius: var(--radius-sm);
+}
+
+.filter-check label {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: 44px;
+	font-weight: 700;
+}
+
+#form-filtri input[type="checkbox"] {
+	width: 1.2em;
+	height: 1.2em;
+}
+
+.filter-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.8em;
+}
+
+.filter-actions button {
+	font-family: inherit;
+	cursor: pointer;
+}
+
+/* .trip-card usa display: flex, che altrimenti annullerebbe l'attributo hidden */
+.trip-card[hidden] {
+	display: none;
+}

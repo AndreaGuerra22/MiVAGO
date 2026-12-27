@@ -1,0 +1,36 @@
+/* Stili della sola pagina percorso.html: va caricato dopo mobile.css */
+.foglio {
+	background: var(--palette-warm); color: var(--palette-ink); border-radius: var(--radius-lg);
+	padding: 1.5em; --focus-color: var(--palette-ink);
+}
+.foglio h1 { font-size: 1.7em; color: var(--palette-ink); }
+.foglio h2 { font-size: 1.2em; color: var(--palette-orange-deep); margin: 1em 0 0.8em; }
+
+.riepilogo { display: flex; flex-wrap: wrap; gap: 0.6em 1.5em; }
+.riepilogo dt { font-weight: 700; }
+/* sentiero tratteggiato e sinuoso, puramente decorativo */
+.percorso {
+	list-style: none;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='96'%3E%3Cpath d='M24 0C4 24 4 24 24 48s20 24 0 48' fill='none' stroke='%23101014' stroke-width='3' stroke-dasharray='9 8'/%3E%3C/svg%3E") left top repeat-y;
+}
+.tappa { position: relative; padding: 0 0 1.4em 4em; min-height: 4.5em; }
+.tappa::before {
+	content: ""; position: absolute; left: 0; top: 0; width: 48px; height: 48px;
+	border: 3px solid var(--palette-ink); border-radius: 50%;
+	background: var(--palette-warm) center / 26px no-repeat;
+}
+.tappa h3 { font-size: 1em; color: var(--palette-orange-deep); }
+.tappa-tipo { font-size: 0.875rem; font-weight: 700; color: var(--palette-orange-deep); }
+.tappa-dati { font-weight: 700; }
+.tappa-partenza::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23101014'%3E%3Cpath d='M5 2h2v20H5zM8 3h12l-3 4 3 4H8z'/%3E%3C/svg%3E"); }
+.tappa-alloggio::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23101014'%3E%3Cpath d='M12 3 2 12h3v9h5v-6h4v6h5v-9h3z'/%3E%3C/svg%3E"); }
+.tappa-visita::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23101014'%3E%3Ccircle cx='12' cy='12' r='7'/%3E%3C/svg%3E"); }
+.tappa-cibo::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23101014'%3E%3Cpath d='M5 2h2v7h1V2h2v7a3 3 0 0 1-2 3v10H7V12a3 3 0 0 1-2-3zM15 2c3 1 4 4 4 9h-2v11h-2z'/%3E%3C/svg%3E"); }
+.tappa-fine::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23101014'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z'/%3E%3C/svg%3E"); }
+/* rientrate le attività fatte durante il soggiorno: a sinistra restano
+   solo partenza, alloggi e arrivo */
+.tappa-visita, .tappa-cibo { margin-left: 3em; }
+@media screen and (min-width: 40em) {
+	.tappa-visita, .tappa-cibo { margin-left: 4.5em; }
+}
+@media (forced-colors: active) { .tappa::before, .percorso { forced-color-adjust: none; background-color: #FFF; } }
