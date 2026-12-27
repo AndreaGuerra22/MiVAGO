@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Cerca itinerari per prezzo, stile e destinazione | MiVago</title>
+
+    <meta name="description"
+        content="Sfoglia i diari di viaggio di MiVago e filtrali per budget, tipologia, continente e stato di verifica. Ogni itinerario è diviso in tappe, con costi in euro." />
+    <meta name="keywords"
+        content="itinerari di viaggio, itinerari verificati, viaggi low budget, viaggi zaino in spalla, itinerari per continente" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="canonical" href="itinerari.php" />
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="pagine-secondarie/itinerario/itinerario.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+    <script type="text/javascript" src="pagine-secondarie/itinerario/filtri.js" defer="defer"></script>
+</head>
+
+<body>
+
+    <!-- Aiuto alla navigazione per Screen Reader e Tastiera -->
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+{{HEADER}}
+
+    <!-- Contenitore Layout Principale -->
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+
+            <!-- Sezione Introduttiva -->
+            <section id="hero-intro">
+                <h1>Tutti gli itinerari, raccontati tappa per tappa</h1>
+                <p>Qui trovi tutti i diari di viaggio e puoi filtrarli in base ai tuoi gusti.
+                    Il distintivo Verificato indica che la redazione ha controllato l’itinerario.
+                    Non verificato significa che il controllo manca: valuta con prudenza prima di pagare qualcosa.</p>
+
+                <div class="hero-actions">
+                    <a href="index.php" class="btn-primary">Torna alla <span lang="en">home</span></a>
+                    <a href="login.php" class="btn-secondary">Accedi per pubblicare il tuo diario</a>
+                </div>
+            </section>
+
+{{AVVISO_ERRORE}}
+
+            <section id="filtri" aria-labelledby="titolo-filtri">
+                <h2 id="titolo-filtri">Filtra gli itinerari</h2>
+                <form id="form-filtri" action="itinerari.php" method="get">
+                    <div class="filter-field">
+                        <label for="budget"><span lang="en">Budget</span> a persona</label>
+                        <select id="budget" name="budget">
+{{OPZIONI_BUDGET}}
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="durata">Durata</label>
+                        <select id="durata" name="durata">
+{{OPZIONI_DURATA}}
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="tipo">Tipologia di viaggio</label>
+                        <select id="tipo" name="tipo">
+{{OPZIONI_TIPO}}
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="continente">Continente</label>
+                        <select id="continente" name="continente">
+{{OPZIONI_CONTINENTE}}
+                        </select>
+                    </div>
+                    <div class="filter-field">
+                        <label for="paese">Destinazione</label>
+                        <select id="paese" name="paese">
+{{OPZIONI_PAESE}}
+                        </select>
+                    </div>
+                    <div class="filter-check">
+                        <label for="verificati"><input type="checkbox" id="verificati" name="verificati" value="1"{{CHECK_VERIFICATI}} /> Solo verificati</label>
+                    </div>
+                    <div class="filter-actions">
+                        <button type="submit" class="btn-primary">Applica filtri</button>
+                        <button type="reset" class="btn-secondary">Azzera filtri</button>
+                    </div>
+                </form>
+            </section>
+
+            <section id="risultati" aria-labelledby="titolo-risultati">
+                <div class="section-header">
+                    <h2 id="titolo-risultati">Itinerari</h2>
+                    <p id="conteggio" role="status">{{CONTEGGIO_RISULTATI}}</p>
+                </div>
+                <div class="trips-grid">
+{{CARD_ITINERARI}}
+                </div>
+                <p id="nessun-risultato" class="pannello"{{HIDDEN_NESSUN_RISULTATO}}>Nessun itinerario corrisponde ai filtri. Cambia o azzera i filtri.</p>
+            </section>
+
+            <!-- Collegamento rapido di ritorno a inizio pagina -->
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+
+        </main>
+    </div>
+
+{{FOOTER}}
+
+</body>
+
+</html>

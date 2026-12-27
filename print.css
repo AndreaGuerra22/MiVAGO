@@ -1,0 +1,139 @@
+/* ==========================================================================
+   MiVAGO - Foglio di Stile per la Stampa (print.css)
+   Nero su bianco e senza sfondi: massima leggibilità e risparmio di toner.
+   (Per lo schermo si evita il nero puro #000000, vedi mobile.css.)
+   ========================================================================== */
+
+@page {
+	margin: 2cm;
+}
+
+@media print {
+	* {
+		background: transparent !important;
+		color: #000000 !important;
+		box-shadow: none !important;
+		text-shadow: none !important;
+	}
+
+	body {
+		font-size: 12pt;
+		font-family: Georgia, "Times New Roman", serif;
+		line-height: 1.45;
+	}
+
+	/* Elementi inutili su carta. .sr-only va nascosta qui perché la sua
+	   definizione sta in mobile.css, che è caricato solo per lo schermo. */
+	#menu, .skip-links, footer img, .hero-actions, .category-jump, .back-to-top-wrapper, .trip-link, .sr-only {
+		display: none !important;
+	}
+
+	/* Icone decorative disegnate in CSS */
+	.badge-verificato::before, .badge-attesa::before {
+		display: none !important;
+	}
+
+	#header-wrapper {
+		border-bottom: 2pt solid #000000;
+		margin-bottom: 0.8cm;
+		padding-bottom: 0.4cm;
+	}
+
+	#logo-title {
+		font-size: 22pt;
+		font-weight: bold;
+	}
+
+	#container {
+		width: 100%;
+		margin: 0;
+		padding: 0;
+	}
+
+	.trip-card, #hero-intro, .profile-card, blockquote {
+		border: 1pt solid #000000;
+		break-inside: avoid;
+		page-break-inside: avoid;
+		padding: 0.5cm;
+		margin-bottom: 0.7cm;
+	}
+
+	.trips-grid, .profiles-grid {
+		display: block;
+	}
+
+	.trip-specs {
+		display: flex;
+		justify-content: space-between;
+		border: 1pt solid #000000;
+		padding: 0.3cm;
+		margin: 0.3cm 0;
+	}
+
+	.trip-specs dd {
+		margin: 0;
+	}
+
+	.trip-route {
+		margin: 0.3cm 0;
+	}
+
+	.trip-card-top {
+		display: flex;
+		justify-content: space-between;
+		gap: 0.3cm;
+	}
+
+	/* Lo stato resta leggibile anche senza colori e icone */
+	.badge-verificato, .badge-attesa {
+		border: 1pt solid #000000;
+		padding: 0 0.2cm;
+	}
+
+	/* Breadcrumb: su carta mancano gli stili dello schermo, li rifacciamo in sintesi */
+	#breadcrumb {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.3cm;
+	}
+
+	#breadcrumb ol {
+		display: flex;
+		list-style: none;
+		padding: 0;
+	}
+
+	#breadcrumb li + li:before {
+		content: "/";
+		margin: 0 0.2cm;
+	}
+
+	/* Il grassetto di titoli, etichette e badge va ridichiarato per la stampa */
+	#breadcrumb [aria-current="page"], .trip-author, .trip-route-title,
+	.spec-item dt, .badge-verificato, .badge-attesa {
+		font-weight: bold;
+	}
+
+	/* Un titolo non resta mai da solo in fondo a una pagina. */
+	.section-header, h1, h2, h3 {
+		break-after: avoid;
+		page-break-after: avoid;
+	}
+
+	/* La prima sezione (3 card) parte su una pagina nuova, così titolo e card non si separano. */
+	#itinerari-evidenza {
+		break-before: page;
+		page-break-before: always;
+	}
+
+	/* Stampa l'indirizzo solo dei link esterni: quelli interni (#ancora o
+	   percorsi relativi come itinerari.php?id=102) su carta non servono. */
+	a[href^="http"]:after {
+		content: " (" attr(href) ")";
+		font-size: 90%;
+	}
+
+	abbr[title]:after {
+		content: " (" attr(title) ")";
+	}
+}

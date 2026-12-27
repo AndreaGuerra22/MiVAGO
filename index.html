@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Itinerari di viaggio verificati, tappa per tappa | MiVago</title>
+
+    <meta name="description"
+        content="MiVago è la community dei diari di viaggio: itinerari divisi in tappe, con costi in euro, voti agli alloggi e consigli pratici controllati dalla redazione." />
+    <meta name="keywords"
+        content="itinerari di viaggio, diari di viaggio, viaggi verificati, itinerari fai da te, viaggi low budget, condividere itinerario" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+</head>
+
+<body>
+
+    <!-- Aiuto alla navigazione per Screen Reader e Tastiera -->
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+{{HEADER}}
+
+    <!-- Contenitore Layout Principale -->
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+
+            <!-- Sezione Introduttiva -->
+            <section id="hero-intro">
+                <h1>Itinerari di viaggio, raccontati tappa per tappa</h1>
+                <p>MiVago è la <span lang="en">community</span> dei diari di viaggio. Qui trovi itinerari divisi in
+                    tappe. Ogni viaggio ha costi in euro, voti agli alloggi e consigli pratici. La redazione controlla i
+                    viaggi e assegna il distintivo Verificato.</p>
+
+                <div class="hero-actions">
+                    <a href="itinerari.php" class="btn-primary">Esplora tutti gli itinerari</a>
+                    <a href="login.php" class="btn-secondary">Accedi per pubblicare il tuo diario</a>
+                </div>
+
+                <!-- Indice rapido per navigazione one-handed e scansione categorie -->
+                <nav class="category-jump" aria-label="Vai direttamente a una categoria di viaggio">
+                    <span class="jump-label">Esplora per categoria:</span>
+                    <ul>
+                        <li><a href="#itinerari-evidenza">Ultimi itinerari</a></li>
+                        <li><a href="#viaggi-mare">Viaggi al mare</a></li>
+                        <li><a href="#viaggi-cultura">Viaggi culturali</a></li>
+                        <li><a href="#esperienze-coppia">Esperienze di coppia</a></li>
+                        <li><a href="#sotto-50-euro">Sotto i 50 euro</a></li>
+                    </ul>
+                </nav>
+            </section>
+
+{{AVVISO_ERRORE}}
+
+            <!-- Sezione 1: Ultimi Itinerari della Community (in home solo itinerari Verificati) -->
+            <section id="itinerari-evidenza" aria-labelledby="titolo-itinerari">
+                <div class="section-header">
+                    <h2 id="titolo-itinerari">Ultimi Itinerari della <span lang="en">Community</span></h2>
+                    <p>Diari di viaggio divisi in tappe, con costi e stile. Il distintivo Verificato indica un
+                        itinerario controllato dalla redazione.</p>
+                </div>
+
+{{SEZIONE_ULTIMI}}
+            </section>
+
+            <!-- Sezione 2: Viaggi al mare -->
+            <section id="viaggi-mare" aria-labelledby="titolo-mare">
+                <div class="section-header">
+                    <h2 id="titolo-mare">Viaggi al mare</h2>
+                    <p>Itinerari di costa e isole, con consigli su spiagge e spostamenti.</p>
+                </div>
+
+{{SEZIONE_MARE}}
+            </section>
+
+            <!-- Sezione 3: Viaggi culturali -->
+            <section id="viaggi-cultura" aria-labelledby="titolo-cultura">
+                <div class="section-header">
+                    <h2 id="titolo-cultura">Viaggi culturali</h2>
+                    <p>Città d'arte, siti archeologici e percorsi storici. Trovi orari e prenotazioni consigliate.</p>
+                </div>
+
+{{SEZIONE_CULTURA}}
+            </section>
+
+            <!-- Sezione 4: Esperienze di coppia -->
+            <section id="esperienze-coppia" aria-labelledby="titolo-coppia">
+                <div class="section-header">
+                    <h2 id="titolo-coppia">Esperienze di coppia</h2>
+                    <p>Fughe di fine settimana, borghi con vista e itinerari di relax per due.</p>
+                </div>
+
+{{SEZIONE_COPPIA}}
+            </section>
+
+            <!-- Sezione 5: Sotto i 50 euro -->
+            <section id="sotto-50-euro" aria-labelledby="titolo-economici">
+                <div class="section-header">
+                    <h2 id="titolo-economici">Sotto i 50 euro</h2>
+                    <p>Gite in giornata e micro-avventure a basso costo. Si raggiungono in treno o in autobus.</p>
+                </div>
+
+{{SEZIONE_ECONOMICI}}
+            </section>
+
+            <!-- Collegamento rapido di ritorno a inizio pagina -->
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+
+        </main>
+    </div>
+
+{{FOOTER}}
+
+</body>
+
+</html>

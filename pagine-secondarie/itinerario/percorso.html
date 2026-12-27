@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>{{TITLE}}</title>
+
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="keywords" content="{{KEYWORDS}}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="canonical" href="{{CANONICAL}}" />
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="pagine-secondarie/itinerario/percorso.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+</head>
+
+<body>
+
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+{{HEADER}}
+
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+            <article class="foglio">
+{{CONTENUTO_VIAGGIO}}
+            </article>
+
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+        </main>
+    </div>
+
+{{FOOTER}}
+
+</body>
+
+</html>

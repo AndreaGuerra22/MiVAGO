@@ -1,0 +1,29 @@
+    <!-- Header con Top Nav-Bar -->
+    <header id="header-wrapper">
+        <div class="navbar-container">
+            <div id="brand">
+{{LOGO}}
+            </div>
+
+            <nav id="menu" aria-label="Navigazione principale">
+                <input type="checkbox" id="menu-toggle" class="sr-only" />
+                <label for="menu-toggle" id="bottoneMenu">Menu</label>
+                <ul id="menu-lista">
+{{MENU_VOCI}}
+                </ul>
+            </nav>
+        </div>
+
+        <div id="barraPercorso">
+            <div class="subbar-container">
+                <nav id="breadcrumb" aria-label="Percorso di navigazione">
+                    <p class="breadcrumb-label">Ti trovi in:</p>
+                    <ol>
+{{BREADCRUMB}}
+                    </ol>
+                </nav>
+                <!-- Traduzione italiana dello slogan in veneto (accessibile a tutti) -->
+                <p id="slogan">Tu vieni? Io vado</p>
+            </div>
+        </div>
+    </header>
