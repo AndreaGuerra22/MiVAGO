@@ -85,7 +85,7 @@ CREATE TABLE `tappa` (
 
 CREATE TABLE `visita` (
   `id_tappa` INT NOT NULL,
-  `durata_ore` INT NOT NULL,
+  `durata_ore` DOUBLE NOT NULL,
   `consiglio_pratico` TEXT NULL,
   PRIMARY KEY (`id_tappa`)
 ) ENGINE=InnoDB;
