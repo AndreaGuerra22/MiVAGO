@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Accedi per pubblicare il tuo diario di viaggio | MiVago</title>
+
+    <meta name="description" content="Accedi a MiVago per pubblicare il tuo diario di viaggio e gestire i tuoi itinerari." />
+    <meta name="keywords" content="MiVago, accesso, diario di viaggio, itinerari, community" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="login.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+</head>
+
+<body>
+
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+{{HEADER}}
+
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+
+            <section id="hero-intro">
+                <h1>Accedi a MiVago</h1>
+                <p>Entra per pubblicare e gestire i tuoi diari di viaggio.</p>
+                <div class="hero-actions">
+<a href="index.html" class="btn-secondary">Torna alla <span lang="en">home</span></a>
+                </div>
+            </section>
+
+            <section id="modulo" aria-labelledby="titolo-modulo">
+                <h2 id="titolo-modulo">Inserisci le tue credenziali</h2>
+[errore]
+<form action="login.php" method="post">
+      <div class="form-field"><label for="username">Nome utente</label>
+      <input type="text" id="username" name="username" value="[username]" autocomplete="username" required="required" aria-required="true" /></div>
+      <div class="form-field"><label for="password">Password</label>
+      <input type="password" id="password" name="password" autocomplete="current-password" required="required" aria-required="true" /></div>
+      <div class="form-actions"><button type="submit" class="btn-primary">Accedi</button></div>
+    </form>
+            </section>
+
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+
+        </main>
+    </div>
+
+{{FOOTER}}
+
+</body>
+
+</html>
