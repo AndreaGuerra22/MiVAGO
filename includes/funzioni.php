@@ -2,9 +2,8 @@
 declare(strict_types=1);
 
 /**
- * Funzioni comuni di utilità, formattazione, componenti riusabili e composizione template per MiVago.
- * Garantisce escape sicuro dell'output (HTML5 + sintassi XML), percorsi relativi
- * coerenti dalla root e gestione centralizzata di header, footer e card itinerario.
+ * Funzioni comuni di utilità, sessione/autenticazione, formattazione,
+ * componenti riusabili e composizione template per MiVago.
  */
 
 /**
@@ -21,6 +20,74 @@ const TERMINI_STRANIERI = [
     'weekend' => 'en',
     'interrail' => 'en',
 ];
+
+/**
+ * Pagine interne consentite come destinazione di ritorno dopo il login (anti Open Redirect).
+ */
+const PAGINE_RITORNO_CONSENTITE = [
+    'index.php',
+    'itinerari.php',
+    'nuovoViaggio.php',
+    'areaPersonale.php',
+];
+
+/**
+ * Avvia la sessione PHP con impostazioni cookie sicure se non è già attiva.
+ */
+function avviaSessione(): void
+{
+    if (session_status() === PHP_SESSION_NONE) {
+        session_set_cookie_params([
+            'httponly' => true,
+            'samesite' => 'Lax',
+        ]);
+        session_start();
+    }
+}
+
+/**
+ * Restituisce i dati dell'utente autenticato nella sessione corrente, oppure null.
+ *
+ * @return array{id_utente: int, username: string, ruolo: string}|null
+ */
+function utenteAutenticato(): ?array
+{
+    avviaSessione();
+    if (
+        isset($_SESSION['id_utente'], $_SESSION['username'], $_SESSION['ruolo'])
+        && is_int($_SESSION['id_utente'])
+        && is_string($_SESSION['username'])
+        && is_string($_SESSION['ruolo'])
+    ) {
+        return [
+            'id_utente' => $_SESSION['id_utente'],
+            'username' => $_SESSION['username'],
+            'ruolo' => $_SESSION['ruolo'],
+        ];
+    }
+    return null;
+}
+
+/**
+ * Impone l'autenticazione sulla pagina corrente: se l'utente non è loggato,
+ * memorizza la pagina richiesta in sessione e reindirizza a login.php.
+ *
+ * @return array{id_utente: int, username: string, ruolo: string}
+ */
+function richiediAutenticazione(string $paginaOrigine = ''): array
+{
+    $utente = utenteAutenticato();
+    if ($utente !== null) {
+        return $utente;
+    }
+
+    if ($paginaOrigine !== '' && in_array($paginaOrigine, PAGINE_RITORNO_CONSENTITE, true)) {
+        $_SESSION['redirect_dopo_login'] = $paginaOrigine;
+    }
+
+    header('Location: login.php');
+    exit;
+}
 
 /**
  * Esegue l'escape sicuro per l'inserimento di testo in HTML5 con sintassi XML.
@@ -82,6 +149,20 @@ function formattaEuro(float|int|string $importo): string
 {
     $intero = (int) round((float) $importo);
     return $intero . '&#160;€';
+}
+
+/**
+ * Formatta una durata in ore (supportando valori interi e decimali come 1,5 ore).
+ */
+function formattaOre(float|int|string $ore): string
+{
+    $valore = (float) $ore;
+    if (abs($valore - round($valore)) < 0.001) {
+        $intero = (int) round($valore);
+        return formattaPlurale($intero, 'ora', 'ore');
+    }
+    $formattato = rtrim(rtrim(number_format($valore, 1, ',', ''), '0'), ',');
+    return $formattato . ' ore';
 }
 
 /**
@@ -259,7 +340,7 @@ function renderizzaCardViaggio(array $viaggio, array $tappe, bool $perCatalogo =
 
 /**
  * Compone il blocco <header> a partire da template/header.html adattando logo,
- * voce corrente del menu (senza link circolari) e percorso breadcrumb.
+ * voce corrente del menu (senza link circolari), stato autenticazione e percorso breadcrumb.
  *
  * @param string $paginaCorrente Identificativo della pagina ('home', 'itinerari', 'dettaglio',
  *                               'nuovoViaggio', 'areaPersonale', 'chiSiamo', 'login', 'altro').
@@ -272,6 +353,8 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
     if ($templateHeader === false) {
         return '';
     }
+
+    $utente = utenteAutenticato();
 
     // Logo: <div> in home (niente link circolare), <a> nelle altre pagine.
     $contenutoLogo = "                    <img src=\"materiale/images/logo.png\" alt=\"\" />\n"
@@ -286,7 +369,7 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
         $logoHtml = "                <a href=\"index.php\" id=\"logo\">\n" . $contenutoLogo . "\n                </a>";
     }
 
-    // Voci di navigazione principale.
+    // Voci di navigazione principale (voce auth dinamica in base alla sessione).
     $vociMenu = [
         [
             'id' => 'home',
@@ -295,6 +378,7 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
             'lang' => 'en',
             'classeLi' => '',
             'classeLink' => '',
+            'srExtra' => '',
         ],
         [
             'id' => 'itinerari',
@@ -303,6 +387,7 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
             'lang' => null,
             'classeLi' => '',
             'classeLink' => '',
+            'srExtra' => '',
         ],
         [
             'id' => 'nuovoViaggio',
@@ -311,6 +396,7 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
             'lang' => null,
             'classeLi' => '',
             'classeLink' => '',
+            'srExtra' => '',
         ],
         [
             'id' => 'areaPersonale',
@@ -319,6 +405,7 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
             'lang' => null,
             'classeLi' => '',
             'classeLink' => '',
+            'srExtra' => '',
         ],
         [
             'id' => 'chiSiamo',
@@ -327,16 +414,31 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
             'lang' => null,
             'classeLi' => '',
             'classeLink' => '',
+            'srExtra' => '',
         ],
-        [
+    ];
+
+    if ($utente !== null) {
+        $vociMenu[] = [
+            'id' => 'logout',
+            'url' => 'logout.php',
+            'etichetta' => 'Esci',
+            'lang' => null,
+            'classeLi' => 'nav-auth',
+            'classeLink' => 'btn-login',
+            'srExtra' => ' (' . $utente['username'] . ')',
+        ];
+    } else {
+        $vociMenu[] = [
             'id' => 'login',
             'url' => 'login.php',
             'etichetta' => 'Login',
             'lang' => 'en',
             'classeLi' => 'nav-auth',
             'classeLink' => 'btn-login',
-        ],
-    ];
+            'srExtra' => '',
+        ];
+    }
 
     $righeMenu = [];
     foreach ($vociMenu as $voce) {
@@ -351,6 +453,9 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
             $contenutoLink = $voce['lang'] !== null
                 ? '<span' . $attributoLang . '>' . $testo . '</span>'
                 : $testo;
+            if ($voce['srExtra'] !== '') {
+                $contenutoLink .= '<span class="sr-only">' . escapeHtml($voce['srExtra']) . '</span>';
+            }
             $attributoClasseLink = $voce['classeLink'] !== '' ? ' class="' . escapeHtml($voce['classeLink']) . '"' : '';
             $righeMenu[] = '                    <li' . $attributoClasseLi . '>'
                 . '<a href="' . escapeHtml($voce['url']) . '"' . $attributoClasseLink . '>'
@@ -385,6 +490,17 @@ function renderizzaHeader(string $paginaCorrente, array $breadcrumb): string
         [$logoHtml, implode("\n", $righeMenu), implode("\n", $righeBreadcrumb)],
         $templateHeader
     );
+}
+
+/**
+ * Restituisce il pulsante CTA per pubblicare un diario, adattato allo stato di login.
+ */
+function renderizzaCtaPubblica(): string
+{
+    if (utenteAutenticato() !== null) {
+        return '<a href="nuovoViaggio.php" class="btn-secondary">Pubblica un nuovo diario</a>';
+    }
+    return '<a href="login.php" class="btn-secondary">Accedi per pubblicare il tuo diario</a>';
 }
 
 /**

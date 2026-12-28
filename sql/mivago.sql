@@ -1,4 +1,134 @@
+CREATE DATABASE IF NOT EXISTS `MiVagoDB`
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
 USE `MiVagoDB`;
+
+CREATE TABLE `continente` (
+  `id_continente` SMALLINT NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(30) NOT NULL,
+  PRIMARY KEY (`id_continente`),
+  UNIQUE KEY `uq_continente_nome` (`nome`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `paese` (
+  `id_paese` SMALLINT NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(60) NOT NULL,
+  `id_continente` SMALLINT NULL,
+  PRIMARY KEY (`id_paese`),
+  UNIQUE KEY `uq_paese_nome` (`nome`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `tipologia_viaggio` (
+  `id_tipologia` SMALLINT NOT NULL AUTO_INCREMENT,
+  `nome` VARCHAR(40) NOT NULL,
+  PRIMARY KEY (`id_tipologia`),
+  UNIQUE KEY `uq_tipologia_viaggio_nome` (`nome`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `utente` (
+  `id_utente` INT NOT NULL AUTO_INCREMENT,
+  `username` VARCHAR(50) NOT NULL,
+  `password_hash` VARCHAR(255) NOT NULL,
+  `ruolo` ENUM('user', 'admin') NOT NULL DEFAULT 'user',
+  `data_registrazione` DATE NOT NULL,
+  PRIMARY KEY (`id_utente`),
+  UNIQUE KEY `uq_utente_username` (`username`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `viaggio` (
+  `id_viaggio` INT NOT NULL AUTO_INCREMENT,
+  `id_utente` INT NOT NULL,
+  `id_tipologia` SMALLINT NOT NULL,
+  `id_paese` SMALLINT NOT NULL,
+  `titolo` VARCHAR(100) NOT NULL,
+  `sintesi` TEXT NOT NULL,
+  `racconto` TEXT NOT NULL,
+  `data_inizio` DATE NOT NULL,
+  `data_fine` DATE NOT NULL,
+  `budget_totale` DECIMAL(12,2) NOT NULL,
+  `stato` ENUM('in attesa', 'verificato') NOT NULL DEFAULT 'in attesa',
+  `data_pubblicazione` DATE NOT NULL,
+  `data_modifica` DATE NULL,
+  `id_admin_verifica` INT NULL,
+  `data_verifica` DATE NULL,
+  PRIMARY KEY (`id_viaggio`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `tappa` (
+  `id_tappa` INT NOT NULL AUTO_INCREMENT,
+  `id_viaggio` INT NOT NULL,
+  `numero_giorno` SMALLINT NOT NULL,
+  `odg` SMALLINT NOT NULL DEFAULT 1,
+  `ambito` ENUM('alloggio', 'visita', 'ristorazione') NOT NULL,
+  `tipologia` ENUM(
+    'mare',
+    'montagna',
+    'lago',
+    'città',
+    'albergo',
+    'B&B',
+    'campeggio',
+    'ristorante',
+    'baracchino',
+    'fast food',
+    'extraplanetario',
+    'attrazione'
+  ) NOT NULL,
+  `nome` VARCHAR(100) NOT NULL,
+  `località` VARCHAR(100) NOT NULL,
+  `descrizione` TEXT NULL,
+  `voto` SMALLINT NOT NULL,
+  `costo` DECIMAL(12,2) NOT NULL,
+  PRIMARY KEY (`id_tappa`)
+) ENGINE=InnoDB;
+
+CREATE TABLE `visita` (
+  `id_tappa` INT NOT NULL,
+  `durata_ore` DOUBLE NOT NULL,
+  `consiglio_pratico` TEXT NULL,
+  PRIMARY KEY (`id_tappa`)
+) ENGINE=InnoDB;
+
+-- ---------------------------------------------------------------------
+-- CHIAVI ESTERNE
+-- ---------------------------------------------------------------------
+
+ALTER TABLE `visita`
+  ADD CONSTRAINT `fk_tappa_visita`
+  FOREIGN KEY (`id_tappa`) REFERENCES `tappa` (`id_tappa`)
+  ON DELETE CASCADE;
+
+ALTER TABLE `tappa`
+  ADD CONSTRAINT `fk_viaggio_tappa`
+  FOREIGN KEY (`id_viaggio`) REFERENCES `viaggio` (`id_viaggio`)
+  ON DELETE CASCADE;
+
+ALTER TABLE `viaggio`
+  ADD CONSTRAINT `fk_admin_verifica_viaggio`
+  FOREIGN KEY (`id_admin_verifica`) REFERENCES `utente` (`id_utente`)
+  ON DELETE SET NULL;
+
+ALTER TABLE `viaggio`
+  ADD CONSTRAINT `fk_paese_viaggio`
+  FOREIGN KEY (`id_paese`) REFERENCES `paese` (`id_paese`);
+
+ALTER TABLE `viaggio`
+  ADD CONSTRAINT `fk_tipologia_viaggio_viaggio`
+  FOREIGN KEY (`id_tipologia`) REFERENCES `tipologia_viaggio` (`id_tipologia`);
+
+ALTER TABLE `viaggio`
+  ADD CONSTRAINT `fk_utente_viaggio`
+  FOREIGN KEY (`id_utente`) REFERENCES `utente` (`id_utente`)
+  ON DELETE CASCADE;
+
+ALTER TABLE `paese`
+  ADD CONSTRAINT `fk_continente_paese`
+  FOREIGN KEY (`id_continente`) REFERENCES `continente` (`id_continente`);
+
+-- =====================================================================
+-- POPOLAMENTO
+-- =====================================================================
 
 START TRANSACTION;
 

@@ -125,6 +125,7 @@ $footer = renderizzaFooter();
 $pagina = str_replace(
     [
         '{{HEADER}}',
+        '{{CTA_PUBBLICA}}',
         '{{AVVISO_ERRORE}}',
         '{{SEZIONE_ULTIMI}}',
         '{{SEZIONE_MARE}}',
@@ -135,6 +136,7 @@ $pagina = str_replace(
     ],
     [
         $header,
+        renderizzaCtaPubblica(),
         $avvisoErrore,
         renderizzaSezioneHome($sezioni['ultimi'], $tappePerViaggio),
         renderizzaSezioneHome($sezioni['mare'], $tappePerViaggio),

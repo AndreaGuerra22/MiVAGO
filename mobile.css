@@ -354,6 +354,11 @@ textarea:focus-visible,
    "Debrief" a elenco puntato) si marcano con class="elenco"; le liste di
    navigazione e i componenti hanno invece i propri stili.
    ========================================================================== */
+/* Evita che parole lunghe senza spazi sforino dai contenitori (WCAG 1.4.10) */
+main {
+	overflow-wrap: break-word;
+}
+
 /* :where() azzera la specificità: ogni componente può sovrascrivere questi stili generici */
 :where(main h1, main h2, main h3) {
 	color: var(--page-heading);
