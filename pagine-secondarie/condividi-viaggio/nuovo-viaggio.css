@@ -1,0 +1,45 @@
+/* Stili della sola pagina*/
+:root {
+	--form-bg: var(--palette-warm);
+	--form-text: var(--palette-ink);
+	--form-border: var(--palette-slate);
+	--form-field-bg: #FFFFFF;
+	--form-error: var(--palette-orange-deep);
+	--form-focus: var(--palette-ink);
+}
+#modulo {
+	background-color: var(--form-bg);
+	color: var(--form-text);
+	border: 1px solid var(--form-border);
+	border-radius: var(--radius-md);
+	padding: 1.5em;
+	--focus-color: var(--form-focus);
+}
+#modulo h2 { color: var(--form-text); font-size: 1.45em; margin-bottom: 0.6em; }
+#modulo a, #modulo a:visited { color: var(--form-text); }
+#modulo form, #modulo fieldset, .solo-visita {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1em;
+	align-items: end;
+}
+#modulo fieldset, .solo-visita, .form-actions, .campo-largo { grid-column: 1 / -1; }
+#modulo fieldset { min-width: 0; padding: 1em; border: 1px solid var(--form-border); border-radius: var(--radius-sm); }
+#modulo legend { font-weight: 800; padding: 0 0.4em; }
+.form-field label { display: block; font-weight: 700; margin-bottom: 0.25em; }
+.form-field input, .form-field select, .form-field textarea {
+	width: 100%;
+	min-height: 44px;
+	padding: 0.4em 0.6em;
+	font: inherit;
+	color: var(--form-text);
+	background-color: var(--form-field-bg);
+	border: 2px solid var(--form-border);
+	border-radius: var(--radius-sm);
+}
+#modulo [aria-invalid="true"] { border-color: var(--form-error); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.8em; }
+#modulo button { font-family: inherit; cursor: pointer; }
+.errore { color: var(--form-error); font-weight: 700; }
+.errore:empty, .solo-visita[hidden] { display: none; }
+.errore ul { padding-left: 1.5em; }

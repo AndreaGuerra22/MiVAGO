@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Condividi il tuo viaggio, tappa per tappa | MiVago</title>
+
+    <meta name="description"
+        content="Pubblica su MiVago il tuo diario di viaggio con tappe, voti, costi in euro e consigli pratici." />
+    <meta name="keywords" content="condividere itinerario, diario di viaggio, pubblicare viaggio, tappe, MiVago" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="pagine-secondarie/nuovo-viaggio/nuovo-viaggio.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+    <script type="text/javascript" src="pagine-secondarie/nuovo-viaggio/nuovo-viaggio.js" defer="defer"></script>
+</head>
+
+<body>
+
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+    {{HEADER}}
+
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+
+            <section id="hero-intro">
+                <h1>Condividi il tuo viaggio</h1>
+                <p>Trasforma il tuo viaggio in un diario utile a chi parte dopo di te: descrivilo, poi aggiungi le tappe
+                    giorno per giorno con voti, costi e consigli. La redazione controllerà il diario prima di assegnare
+                    il distintivo Verificato.</p>
+                <div class="hero-actions">
+                    <a href="logout.php" class="btn-secondary">Esci</a>
+                </div>
+            </section>
+
+            <section id="modulo" aria-labelledby="titolo-modulo">
+                <h2 id="titolo-modulo">Il tuo diario</h2>
+                <p>Tutti i campi sono obbligatori. Durata e consiglio pratico si compilano solo per le visite.</p>
+                {{MESSAGGIO}}
+                <form id="form-viaggio" action="nuovoViaggio.php" method="post">
+                    <!-- Primo pulsante di invio del form: così il tasto Invio salva e non rimuove una tappa -->
+                    <button type="submit" name="salva" value="1" class="sr-only" tabindex="-1">Salva viaggio</button>
+                    <fieldset>
+                        <legend>Il viaggio</legend>
+                        <div class="form-field"><label for="titolo">Titolo</label>
+                            <input type="text" id="titolo" name="titolo" value="{{TITOLO}}" maxlength="100"
+                                required="required" aria-required="true" />
+                        </div>
+                        <div class="form-field"><label for="paese">Paese di destinazione</label>
+                            <select id="paese" name="paese" required="required" aria-required="true">{{PAESI}}</select>
+                        </div>
+                        <div class="form-field"><label for="tipologia">Tipologia di viaggio</label>
+                            <select id="tipologia" name="tipologia" required="required"
+                                aria-required="true">{{TIPOLOGIE}}</select>
+                        </div>
+                        <div class="form-field"><label for="inizio">Data di inizio</label>
+                            <input type="date" id="inizio" name="inizio" value="{{INIZIO}}" required="required"
+                                aria-required="true" />
+                        </div>
+                        <div class="form-field"><label for="fine">Data di fine</label>
+                            <input type="date" id="fine" name="fine" aria-describedby="avviso-date" value="{{FINE}}"
+                                required="required" aria-required="true" />
+                            <p id="avviso-date" class="errore" role="alert"></p>
+                        </div>
+                        <div class="form-field"><label for="budget"><span lang="en">Budget</span> a persona in
+                                euro</label>
+                            <input type="number" id="budget" name="budget" value="{{BUDGET}}" min="0" max="999999"
+                                step="0.01" required="required" aria-required="true" />
+                        </div>
+                        <div class="form-field campo-largo"><label for="sintesi">Sintesi (massimo 300 caratteri)</label>
+                            <textarea id="sintesi" name="sintesi" rows="3" cols="40" maxlength="300" required="required"
+                                aria-required="true">{{SINTESI}}</textarea>
+                        </div>
+                        <div class="form-field campo-largo"><label for="racconto">Racconto</label>
+                            <textarea id="racconto" name="racconto" rows="8" cols="40" maxlength="5000"
+                                required="required" aria-required="true">{{RACCONTO}}</textarea>
+                        </div>
+                    </fieldset>
+                    <!--TAPPA-->
+                    <fieldset class="tappa">
+                        <legend>Tappa {{N}}</legend>
+                        <div class="form-field"><label for="t{{I}}-giorno">Giorno del viaggio (1, 2, 3…)</label>
+                            <input type="number" id="t{{I}}-giorno" name="t[{{I}}][giorno]" value="{{V_GIORNO}}" min="1"
+                                required="required" aria-required="true" />
+                        </div>
+                        <div class="form-field"><label for="t{{I}}-tipo">Tipo di tappa</label>
+                            <select id="t{{I}}-tipo" class="tipo" name="t[{{I}}][tipo]" required="required"
+                                aria-required="true">{{TIPI}}</select>
+                        </div>
+                        <div class="form-field"><label for="t{{I}}-nome">Nome</label>
+                            <input type="text" id="t{{I}}-nome" name="t[{{I}}][nome]" value="{{V_NOME}}" maxlength="100"
+                                required="required" aria-required="true" />
+                        </div>
+                        <div class="form-field"><label for="t{{I}}-localita">Città o zona</label>
+                            <input type="text" id="t{{I}}-localita" name="t[{{I}}][localita]" value="{{V_LOCALITA}}"
+                                maxlength="100" required="required" aria-required="true" />
+                        </div>
+                        <div class="form-field campo-largo"><label for="t{{I}}-descrizione">Descrizione</label>
+                            <textarea id="t{{I}}-descrizione" name="t[{{I}}][descrizione]" rows="4" cols="40"
+                                maxlength="2000" required="required" aria-required="true">{{V_DESCRIZIONE}}</textarea>
+                        </div>
+                        <div class="form-field"><label for="t{{I}}-voto">Voto da 1 a 5</label>
+                            <input type="number" id="t{{I}}-voto" name="t[{{I}}][voto]" value="{{V_VOTO}}" min="1"
+                                max="5" required="required" aria-required="true" />
+                        </div>
+                        <div class="form-field"><label for="t{{I}}-costo">Costo in euro</label>
+                            <input type="number" id="t{{I}}-costo" name="t[{{I}}][costo]" value="{{V_COSTO}}" min="0"
+                                max="999999" step="0.01" required="required" aria-required="true" />
+                        </div>
+                        <div class="solo-visita">
+                            <div class="form-field"><label for="t{{I}}-durata">Durata in ore (solo per le
+                                    visite)</label>
+                                <input type="number" id="t{{I}}-durata" name="t[{{I}}][durata]" value="{{V_DURATA}}"
+                                    min="0.5" max="48" step="0.5" />
+                            </div>
+                            <div class="form-field"><label for="t{{I}}-consiglio">Consiglio pratico (solo per le
+                                    visite)</label>
+                                <input type="text" id="t{{I}}-consiglio" name="t[{{I}}][consiglio]"
+                                    value="{{V_CONSIGLIO}}" maxlength="300" />
+                            </div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-secondary" name="su" value="{{I}}"
+                                formnovalidate="formnovalidate">Sposta su la tappa {{N}}</button>
+                            <button type="submit" class="btn-secondary" name="giu" value="{{I}}"
+                                formnovalidate="formnovalidate">Sposta giù la tappa {{N}}</button>
+                            <button type="submit" class="btn-secondary" name="rimuovi" value="{{I}}"
+                                formnovalidate="formnovalidate">Rimuovi tappa {{N}}</button>
+                        </div>
+                    </fieldset>
+                    <!--/TAPPA-->
+                    <div class="form-actions">
+                        <button type="submit" class="btn-secondary" name="aggiungi" value="1"
+                            formnovalidate="formnovalidate">Aggiungi una tappa</button>
+                        <button type="submit" class="btn-primary" name="salva" value="1">Salva viaggio</button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+
+        </main>
+    </div>
+
+    {{FOOTER}}
+
+</body>
+
+</html>
