@@ -153,7 +153,7 @@ Estensione 1-a-1 di `tappa`, valida solo se `ambito = 'visita'`.
 | Colonna | Tipo | Vincoli | Note |
 |---|---|---|---|
 | `id_tappa` | INT | PK, FK → `tappa`, **ON DELETE CASCADE** | |
-| `durata_ore` | INT | NN | Tempo consigliato, in ore intere |
+| `durata_ore` | DOUBLE | NN | Tempo consigliato, in ore intere |
 | `consiglio_pratico` | TEXT | NULL | Es. prenotare i biglietti in anticipo |
 
 ---
@@ -228,7 +228,7 @@ Punti emersi e stato rispetto allo schema attuale:
 | Testo della tappa | `recensione` / `descrizione` | `descrizione` |
 | Località | `localita` | `località` |
 | `viaggio` | solo `racconto` | `titolo`, `sintesi` e `racconto` |
-| `visita.durata_ore` | DECIMAL(3,1), NULL | INT, NN |
+| `visita.durata_ore` | DECIMAL(3,1), NULL | DOUBLE, NN |
 | `visita.costo_ingresso` | Presente (poi segnato RIMOSSO) | Assente |
 | `visita.consiglio_pratico` | VARCHAR(255) | TEXT |
 | Stato viaggio | `'in_attesa'` | `'in attesa'` |
