@@ -169,7 +169,7 @@ function gestisciDettaglio(?mysqli $connessione, string $erroreConnessione, stri
         . '</span> — Pubblicato il <time datetime="' . $dataPubIso . '">' . $dataPubIt . '</time></p>';
     $parti[] = '                <div class="hero-actions">';
     $parti[] = '                    <a href="itinerari.php#viaggio-' . $idViaggio . '" class="btn-primary">Torna a tutti gli itinerari</a>';
-    $parti[] = '                    <a href="login.php" class="btn-secondary">Accedi per pubblicare il tuo diario</a>';
+    $parti[] = '                    ' . renderizzaCtaPubblica();
     $parti[] = '                </div>';
     $parti[] = '                <dl class="riepilogo">';
     $parti[] = '                    <div><dt>Destinazione</dt><dd>' . $paeseEsc . '</dd></div>';
@@ -250,8 +250,8 @@ function gestisciDettaglio(?mysqli $connessione, string $erroreConnessione, stri
                 if ($sottotipo !== '') {
                     $etichettaTipo .= ' (' . formattaVocabolo($sottotipo) . ')';
                 }
-                if ($ambito === 'visita' && $tappa['durata_ore'] !== null && (int) $tappa['durata_ore'] > 0) {
-                    $etichettaTipo .= ', ' . escapeHtml(formattaPlurale((int) $tappa['durata_ore'], 'ora', 'ore'));
+                if ($ambito === 'visita' && $tappa['durata_ore'] !== null && (float) $tappa['durata_ore'] > 0) {
+                    $etichettaTipo .= ', ' . escapeHtml(formattaOre($tappa['durata_ore']));
                 }
 
                 $parti[] = '                    <li class="tappa ' . $classeTappa . '">';
@@ -615,6 +615,7 @@ function gestisciCatalogo(?mysqli $connessione, string $erroreConnessione): void
     echo str_replace(
         [
             '{{HEADER}}',
+            '{{CTA_PUBBLICA}}',
             '{{AVVISO_ERRORE}}',
             '{{OPZIONI_BUDGET}}',
             '{{OPZIONI_DURATA}}',
@@ -629,6 +630,7 @@ function gestisciCatalogo(?mysqli $connessione, string $erroreConnessione): void
         ],
         [
             $header,
+            renderizzaCtaPubblica(),
             $avvisoErrore,
             implode("\n", $opzioniBudget),
             implode("\n", $opzioniDurata),
