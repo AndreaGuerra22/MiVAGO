@@ -45,7 +45,7 @@ function gestisciDettaglio(?mysqli $connessione, string $erroreConnessione, stri
             . "                <p role=\"alert\">Impossibile caricare l’itinerario in questo momento. Riprova tra qualche minuto.</p>\n"
             . "                <div class=\"hero-actions\">\n"
             . "                    <a href=\"itinerari.php\" class=\"btn-primary\">Torna a tutti gli itinerari</a>\n"
-            . "                    <a href=\"index.php\" class=\"btn-secondary\">Torna alla <span lang=\"en\">home</span></a>\n"
+            . "                    <a href=\"index.php\" class=\"btn-secondary\"><span>Torna alla <span lang=\"en\">home</span></span></a>\n"
             . "                </div>";
 
         echo str_replace(
@@ -335,7 +335,7 @@ function mostraNonTrovato(string $template, string $footer): void
         . "                <p role=\"alert\">L’itinerario richiesto non esiste o è stato rimosso.</p>\n"
         . "                <div class=\"hero-actions\">\n"
         . "                    <a href=\"itinerari.php\" class=\"btn-primary\">Esplora tutti gli itinerari</a>\n"
-        . "                    <a href=\"index.php\" class=\"btn-secondary\">Torna alla <span lang=\"en\">home</span></a>\n"
+        . "                    <a href=\"index.php\" class=\"btn-secondary\"><span>Torna alla <span lang=\"en\">home</span></span></a>\n"
         . "                </div>";
 
     echo str_replace(
