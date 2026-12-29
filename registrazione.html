@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Registrati e pubblica il tuo diario di viaggio | MiVago</title>
+    <meta name="description"
+        content="Registrati a MiVago con nome utente e password: pubblica i tuoi diari di viaggio, tappa per tappa, e modificali o eliminali in ogni momento che vuoi." />
+    <meta name="keywords" content="MiVago, registrazione, diario di viaggio, pubblicare itinerario, community" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="registrazione.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+    <script type="text/javascript" src="registrazione.js" defer="defer"></script>
+</head>
+
+<body>
+
+    <div class="skip-links">
+        <a href="#main-content">Salta al contenuto principale</a>
+    </div>
+
+    {{HEADER}}
+
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+
+            <section id="hero-intro">
+                <h1>Crea il tuo <span lang="en">account</span></h1>
+                <p>Con un <span lang="en">account</span> MiVago puoi:</p>
+                <ul class="elenco">
+                    <li>pubblicare i tuoi viaggi, giorno per giorno;</li>
+                    <li>modificarli o eliminarli quando vuoi;</li>
+                    <li>controllare se la redazione li ha verificati.</li>
+                </ul>
+                <p>Hai già un <span lang="en">account</span>? <a href="login.php">Accedi</a></p>
+            </section>
+
+            <section id="modulo" aria-labelledby="titolo-modulo">
+                <h2 id="titolo-modulo">I tuoi dati di accesso</h2>
+                <p>Tutti i campi sono obbligatori.</p>
+                <div id="riepilogo-errori" class="errore" role="alert">[errore]</div>
+
+                <form action="registrazione.php" method="post">
+                    <div class="form-field">
+                        <label for="username">Nome utente</label>
+                        <p id="aiuto-username" class="aiuto">Da 3 a 50 caratteri: lettere senza accenti, numeri, punto,
+                            trattino o trattino basso.</p>
+                        <input type="text" id="username" name="username" value="[username]" autocomplete="username"
+                            autocapitalize="none" spellcheck="false" required="required" aria-required="true"
+                            minlength="3" maxlength="50" pattern="[A-Za-z0-9_.\-]+"
+                            aria-describedby="aiuto-username errore-username" />
+                        <p id="errore-username" class="errore">[errore-username]</p>
+                    </div>
+                    <div class="form-field">
+                        <label for="password"><span lang="en">Password</span></label>
+                        <p id="aiuto-password" class="aiuto">Almeno 8 caratteri. Puoi usare una frase facile da
+                            ricordare.</p>
+                        <input type="password" id="password" name="password" autocomplete="new-password"
+                            required="required" aria-required="true" minlength="8" maxlength="72"
+                            aria-describedby="aiuto-password errore-password" />
+                        <p id="errore-password" class="errore">[errore-password]</p>
+                    </div>
+                    <div class="form-field">
+                        <label for="conferma">Ripeti la <span lang="en">password</span></label>
+                        <input type="password" id="conferma" name="conferma" autocomplete="new-password"
+                            required="required" aria-required="true" maxlength="72"
+                            aria-describedby="errore-conferma" />
+                        <p id="errore-conferma" class="errore">[errore-conferma]</p>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary"><span>Crea <span lang="en">account</span></span></button>
+                    </div>
+                </form>
+            </section>
+
+            <div class="back-to-top-wrapper">
+                <a href="#header-wrapper" class="back-to-top">Torna su</a>
+            </div>
+
+        </main>
+    </div>
+
+    {{FOOTER}}
+
+</body>
+
+</html>
