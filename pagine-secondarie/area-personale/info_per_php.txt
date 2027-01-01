@@ -1,0 +1,7 @@
+INFO PER LA PARTE DI PHP
+Nel sito vero funzionerà così:
+
+- Apri l'area personale e il riquadro non c'è.
+- Clicchi "Elimina" su un viaggio, che porta a areaPersonale.php?elimina=101#conferma.
+- Il PHP controlla che il viaggio sia tuo e solo allora inserisce il riquadro al posto di {{MESSAGGIO}}, con il titolo giusto.
+- "Elimina il viaggio" lo cancella, mentre "Annulla" ricarica la pagina senza riquadro.

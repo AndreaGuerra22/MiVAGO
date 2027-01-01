@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>I miei viaggi: pubblicati, salvati e profilo | MiVago</title>
+    <meta name="description"
+        content="La tua area personale MiVago: controlla le statistiche, gestisci i viaggi pubblicati e salvati, aggiorna nome, biografia e password del tuo profilo." />
+    <meta name="keywords" content="MiVago, i miei viaggi, diario di viaggio, itinerari, area personale" />
+    <meta name="robots" content="noindex" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" type="text/css" href="mobile.css" media="screen" />
+    <link rel="stylesheet" type="text/css" href="print.css" media="print" />
+    <link rel="stylesheet" type="text/css" href="areaPersonale.css" />
+    <link rel="icon" type="image/png" href="materiale/images/mivago-icon.png" />
+    <script type="text/javascript" src="areaPersonale.js" defer="defer"></script>
+</head>
+
+<body>
+    <div class="skip-links"><a href="#main-content">Salta al contenuto principale</a></div>
+    {{HEADER}}
+    <div id="container">
+        <main id="main-content" tabindex="-1">
+            <section id="hero-intro" aria-labelledby="titolo-pagina">
+                <h1 id="titolo-pagina">I miei viaggi</h1>
+                <dl class="statistiche">
+                    <div>
+                        <dt>Viaggi pubblicati</dt>
+                        <dd>{{N_PUBBLICATI}}</dd>
+                    </div>
+                    <div>
+                        <dt>Viaggi verificati</dt>
+                        <dd>{{N_VERIFICATI}}</dd>
+                    </div>
+                    <div>
+                        <dt>Viaggi salvati</dt>
+                        <dd>{{N_SALVATI}}</dd>
+                    </div>
+                </dl>
+                <nav class="category-jump" aria-label="Sezioni della pagina">
+                    <ul>
+                        <li><a href="#pubblicati">Pubblicati</a></li>
+                        <li><a href="#salvati">Salvati</a></li>
+                        <li><a href="#profilo">Il mio profilo</a></li>
+                    </ul>
+                </nav>
+            </section>
+            {{MESSAGGIO}}
+            <div class="area-layout">
+                <div class="area-viaggi">
+                    <section id="pubblicati" aria-labelledby="titolo-pubblicati">
+                        <div class="section-header">
+                            <h2 id="titolo-pubblicati">Viaggi pubblicati</h2>
+                            <p>Se modifichi un viaggio verificato, torna in attesa di verifica.</p>
+                        </div>
+                        {{PUBBLICATI}}
+                    </section>
+                    <section id="salvati" aria-labelledby="titolo-salvati">
+                        <div class="section-header">
+                            <h2 id="titolo-salvati">Viaggi salvati</h2>
+                            <p>I viaggi di altri utenti che ti sono piaciuti.</p>
+                        </div>
+                        {{SALVATI}}
+                    </section>
+                </div>
+                <aside id="profilo" class="profilo" aria-labelledby="titolo-profilo">
+                    <h2 id="titolo-profilo">Il mio profilo</h2>
+                    <p>Nome utente: <strong>{{USERNAME}}</strong></p>
+                    <a href="nuovoViaggio.php" class="btn-primary">Aggiungi un nuovo viaggio</a>
+                    <form action="areaPersonale.php" method="post">
+                        <input type="hidden" name="token" value="{{TOKEN}}" />
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" value="{{NOME}}" maxlength="80" autocomplete="name" />
+                        <label for="biografia">Biografia</label>
+                        <textarea id="biografia" name="biografia" rows="5" maxlength="500"
+                            aria-describedby="aiuto-bio">{{BIOGRAFIA}}</textarea>
+                        <p id="aiuto-bio" class="aiuto">Massimo 500 caratteri.</p>
+                        <button type="submit" name="azione" value="profilo" class="btn-primary">Salva profilo</button>
+                    </form>
+                    <details>
+                        <summary>Modifica <span lang="en">password</span></summary>
+                        <form id="form-password" action="areaPersonale.php" method="post">
+                            <input type="hidden" name="token" value="{{TOKEN}}" />
+                            <label for="password_attuale"><span lang="en">Password</span> attuale</label>
+                            <input type="password" id="password_attuale" name="password_attuale"
+                                autocomplete="current-password" required="required" aria-required="true" />
+                            <label for="password_nuova">Nuova <span lang="en">password</span></label>
+                            <input type="password" id="password_nuova" name="password_nuova" autocomplete="new-password"
+                                required="required" aria-required="true" minlength="8" maxlength="72"
+                                aria-describedby="aiuto-pw" />
+                            <p id="aiuto-pw" class="aiuto">Da 8 a 72 caratteri.</p>
+                            <label for="password_conferma">Ripeti la nuova <span lang="en">password</span></label>
+                            <input type="password" id="password_conferma" name="password_conferma"
+                                autocomplete="new-password" required="required" aria-required="true"
+                                aria-describedby="errore-pw" />
+                            <p id="errore-pw" class="errore-campo" role="alert"></p>
+                            <button type="submit" name="azione" value="password" class="btn-secondary">Cambia <span
+                                    lang="en">password</span></button>
+                        </form>
+                    </details>
+                    <a href="logout.php" class="btn-secondary">Esci</a>
+                </aside>
+            </div>
+            <div class="back-to-top-wrapper"><a href="#header-wrapper" class="back-to-top">Torna su</a></div>
+        </main>
+    </div>
+    {{FOOTER}}
+</body>
+
+</html>
